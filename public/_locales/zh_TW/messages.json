@@ -8,7 +8,7 @@
     "description": "Extension description"
   },
   "popupSubtitle": {
-    "message": "維基百科現代極簡閱讀體驗",
+    "message": "維基百科卡片式排版與雙模式主題",
     "description": "Subtitle inside popup"
   },
   "enableTheme": {
@@ -16,7 +16,7 @@
     "description": "Toggle label to enable/disable WikiCraft"
   },
   "enableThemeHint": {
-    "message": "在 Wikipedia 頁面套用 WikiCraft 排版",
+    "message": "在維基百科頁面套用 WikiCraft 排版",
     "description": "Hint text below enable toggle"
   },
   "appearanceLabel": {

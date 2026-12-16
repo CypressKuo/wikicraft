@@ -19,9 +19,27 @@ function t(key: string, fallback: string): string {
   return fallback;
 }
 
+function resolveRootLang(): string {
+  try {
+    const uiLang =
+      (typeof chrome !== 'undefined' && chrome.i18n?.getUILanguage?.()) ||
+      navigator.language ||
+      'en';
+    const lower = uiLang.toLowerCase();
+    if (lower.startsWith('zh')) {
+      return lower.includes('cn') || lower.includes('hans') ? 'zh-Hans' : 'zh-Hant';
+    }
+    return uiLang;
+  } catch {
+    return 'en';
+  }
+}
+
 function applyLocalization(): void {
+  document.documentElement.lang = resolveRootLang();
+
   const map: Array<[string, string, string]> = [
-    ['i18n-subtitle', 'popupSubtitle', 'Modern reading theme for Wikipedia'],
+    ['i18n-subtitle', 'popupSubtitle', 'Card-styled layout and dark mode for Wikipedia'],
     ['i18n-enable-label', 'enableTheme', 'Enable Theme'],
     ['i18n-enable-hint', 'enableThemeHint', 'Apply WikiCraft styling on Wikipedia'],
     ['i18n-appearance-label', 'appearanceLabel', 'Appearance'],

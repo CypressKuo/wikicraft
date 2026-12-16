@@ -4,11 +4,11 @@
     "description": "Extension name shown in Chrome Web Store and browser UI"
   },
   "extDescription": {
-    "message": "A clean, Notion & Craft-inspired reading theme for Wikipedia with card-styled infoboxes and dark mode.",
+    "message": "A calm, Notion & Craft-inspired reading theme for Wikipedia with card-styled infoboxes and dark mode.",
     "description": "Extension description"
   },
   "popupSubtitle": {
-    "message": "Modern reading theme for Wikipedia",
+    "message": "Card-styled layout and dark mode for Wikipedia",
     "description": "Subtitle inside popup"
   },
   "enableTheme": {
