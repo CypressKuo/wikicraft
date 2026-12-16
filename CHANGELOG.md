@@ -11,6 +11,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.1.1] - 2026-12-16
+
+### Changed
+- **SwiftUI Welcome View Polish**: Replaced the three uniform feature cards with a compact, hairline-bordered spec list (`FeatureRow`), updated the title typography, and unified the iOS welcome screen to display the WikiCraft `W` logo (`LargeIcon`).
+- **Extension Popup Refinements**: Dynamically sets the root `lang` attribute (e.g., `zh-Hant`) from `chrome.i18n.getUILanguage()`, removed uppercase tracking on section labels, aligned spacing/radii to a 4px grid, and unified Traditional Chinese copy.
+- **Wikipedia CJK Typography & Header Polish**: Tuned article body typography to `16px` / `1.7` line-height / `0` letter-spacing with `line-break: strict` and `text-wrap: balance` on `#firstHeading`, removed the redundant `.vector-page-titlebar` bottom border, and aligned infobox card radii.
+
+### Fixed
+- **iOS Welcome Action Button Wrapping**: Stacked action buttons vertically on iOS with single-line labels so the Safari Extensions settings button no longer wraps mid-word on narrow screens.
+
+---
+
 ## [1.1.0] - 2026-11-24
 
 ### Added
