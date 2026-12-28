@@ -35,6 +35,15 @@ colors:
   charcoal-muted: "#91918e"
   charcoal-border: "#2e2e2e"
   charcoal-border-strong: "#3d3d3d"
+  sepia-bg: "#f6efe2"
+  sepia-surface: "#ece2d0"
+  sepia-elevated: "#e4d8c3"
+  sepia-text: "#3b3124"
+  sepia-text-strong: "#231c13"
+  sepia-secondary: "#5c4f3d"
+  sepia-muted: "#685a47"
+  sepia-border: "#d8ccb6"
+  sepia-accent: "#1d64ad"
 typography:
   display:
     fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'PingFang TC', 'Noto Sans TC', 'Hiragino Sans', 'Microsoft JhengHei', sans-serif"
@@ -71,6 +80,12 @@ typography:
     fontSize: "0.875em"
     fontWeight: 400
     lineHeight: 1.6
+  serif:
+    fontFamily: "'New York', Georgia, 'Songti TC', 'Noto Serif TC', 'PMingLiU', 'Times New Roman', serif"
+    fontSize: "16px"
+    fontWeight: 400
+    lineHeight: 1.7
+    letterSpacing: "0em"
 rounded:
   sm: "6px"
   md: "10px"
@@ -161,6 +176,10 @@ WikiCraft uses a quiet neutral ramp with a single functional blue accent, adapti
 - **Charcoal Secondary** (`#9b9b99`) & **Charcoal Muted** (`#91918e` in popup): Supporting metadata and muted labels meeting WCAG AA contrast.
 - **Charcoal Border** (`#2e2e2e`) & **Charcoal Border Strong** (`#3d3d3d`): Quiet hairline dividers.
 
+### Neutral (Light Mode — Sepia Paper Tone, Optional)
+- **Sepia Paper** (`#f6efe2` canvas / `#ece2d0` surface / `#e4d8c3` elevated): Warm archival paper palette available under Reading Preferences when resolved theme is Light; meets WCAG AA (`4.70:1–14.73:1`).
+- **Sepia Ink** (`#231c13` strong / `#3b3124` body / `#5c4f3d` secondary / `#685a47` muted) with **Sepia Accent Blue** (`#1d64ad`).
+
 ### Semantic
 - **Visited Violet** (`#5e50a1` light / `#a38ed1` dark) & **Red Link Coral** (`#d44c47` light / `#e57368` dark): Preserved Wikipedia link semantics for visited and missing articles.
 - **Status Green** (`#146c2e` on light tint `rgba(46, 160, 67, 0.12)` / `#56d364` on dark tint `rgba(63, 185, 80, 0.16)`): Active theme badge in the popup meeting WCAG AA contrast.
@@ -175,6 +194,8 @@ WikiCraft uses a quiet neutral ramp with a single functional blue accent, adapti
 **Display / Body Fonts:** `'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'PingFang TC', 'Noto Sans TC', 'Hiragino Sans', 'Microsoft JhengHei', sans-serif` — clean neo-grotesque pairing tuned for mixed Latin and Traditional Chinese long-form reading. Native SwiftUI screens use Apple system semantic styles (`.title2`, `.subheadline`, `.footnote`, `.caption`) so Dynamic Type scales natively.
 
 **Mono Font:** `'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Monaco, Consolas, monospace` — used strictly for inline `<code>`, `<pre>`, and technical blocks.
+
+**Serif Reading Font (Optional):** `'New York', Georgia, 'Songti TC', 'Noto Serif TC', 'PMingLiU', 'Times New Roman', serif` — local system serif stack applied strictly to article titles and prose when selected; Wikipedia chrome, TOC, infoboxes, tables, citations, and popup stay sans-serif.
 
 ### Hierarchy
 - **Display** (`#firstHeading`, `700`, `clamp(1.85rem, 3vw, 2.35rem)`, `1.25`, `-0.02em`, `text-wrap: balance`): Article title; mobile Minerva `#section_0` scales smoothly via `clamp(1.65rem, 5vw, 2.15rem)`.
@@ -192,7 +213,9 @@ WikiCraft uses a quiet neutral ramp with a single functional blue accent, adapti
 ## Layout
 
 - **Desktop Article Grid** (`≥1120px`): Max container width `1360px` with `clamp(16px, 3vw, 40px)` horizontal padding; two-column grid featuring a `240px` sticky left TOC sidebar, `40px` column gap, and a centered `920px` reading container.
-- **Header & Titlebar**: Single horizontal divider under `.vector-page-toolbar` (redundant `.vector-page-titlebar` bottom border removed). Wikipedia's redundant native Appearance sidebar is hidden.
+- **Header & Titlebar**: Single horizontal divider under `.vector-page-toolbar` (redundant `.vector-page-titlebar` bottom border removed). Wikipedia's redundant native Appearance sidebar is hidden. Section headings and footnote anchors carry `scroll-margin-top: 72px`.
+- **Wide Reading Width (Optional)**: Expands `.mw-page-container` to `1520px`, `.mw-content-container` to `1140px`, and `.skin-minerva` to `960px` on desktop/tablet.
+- **Wide Tables & Math Overflow**: Top-level `.wikitable` elements are wrapped in `.wc-table-scroll` for clean horizontal scrolling with `white-space: nowrap` column headers and `tabular-nums`; `.mwe-math-element-block` scrolls horizontally independently.
 - **Mobile Wikipedia (Minerva Neue)**: Centered `780px` max-width container with `16px` horizontal padding; at `≤720px`, infoboxes and sidebars expand to full width (`float: none; width: 100%`) while thumbnail figures cap at `max-width: 48%` to preserve text wrapping.
 - **Extension Popup**: `min-width: 310px; width: 100%` (fills iOS Safari bottom sheet seamlessly), `16px` outer padding and `16px` vertical gap on a strict 4px grid.
 - **SwiftUI Welcome View**: Centered `ScrollView` with `maxWidth: 560`, `24pt` horizontal padding, `20pt` vertical spacing; macOS places action buttons side-by-side (`HStack`), while iOS stacks them full-width (`VStack`) with wrapping allowed for Accessibility Dynamic Type.
@@ -221,10 +244,15 @@ WikiCraft favors **tonal layering and 1px hairline borders** over heavy drop sha
 
 ## Components
 
-### Header Toggle Pill (Signature Component)
-Quiet single-click cycle button injected into Wikipedia's Vector 2022 and Minerva Neue headers.
+### Header Toggle Pill & Shortcut Toast (Signature Component)
+Quiet single-click cycle button injected into Wikipedia's Vector 2022 and Minerva Neue headers, paired with the `Alt+Shift+T` (`Option+Shift+T` on macOS) keyboard shortcut (disabled inside form inputs and `contenteditable` editors).
 - **Shape & Color**: Full pill (`999px`), `32px` height (`::after` expands mobile touch hit area to `≥44px`), Warm Paper fill with 1px hairline border, Graphite Secondary text + `14px` stroke icon (`stroke-width: 1.8`).
-- **States**: Hover steps to elevated surface and strong text; `:focus-visible` shows `2px` Encyclopedia Blue outline with `2px` offset; active scales subtly to `0.97`; paused state adapts to both light (`#f3f4f6`) and Wikipedia native dark mode (`#27272a`) with `opacity: 0.72`. Dynamic `title` and `aria-label` announce the next mode or re-enable action.
+- **States**: Hover steps to elevated surface and strong text; `:focus-visible` shows `2px` Encyclopedia Blue outline with `2px` offset; active scales subtly to `0.97`; paused state adapts to both light (`#f3f4f6`) and Wikipedia native dark mode (`#27272a`) with `opacity: 0.72`. Dynamic `title`, `aria-label`, and `aria-keyshortcuts="Alt+Shift+T"` announce the next mode or re-enable action. Triggering via keyboard shows a quiet bottom-center `.wc-mode-toast` pill for `1.2s` (respects `prefers-reduced-motion`).
+
+### Popup Reading Preferences (Collapsible)
+Default-collapsed `Reading Preferences ›` accordion placed below Appearance in the popup so the first screen stays zero-config.
+- **Contents**: Four aligned rows (`Font`: Sans/Serif, `Size`: Small `15px` / Default `16px` / Large `18px`, `Width`: Standard/Wide, `Paper Tone`: Default/Sepia) with unified `180px` compact segmented controls (`8px` outer radius, `2px` padding, `6px` inner button radius, `min-height: 32px`, `38px` on coarse pointers).
+- **States**: Shows a small accent dot (and `aria-label` suffix `(Customized)`) plus a conditional `Reset` button only when values differ from defaults; shows `Applies in light mode` when Sepia is selected in Dark Mode; disables cleanly when the global theme switch is paused.
 
 ### Infobox Card & Unified Figure Card
 Structured reference cards that keep MediaWiki metadata legible without jarring inline colors.

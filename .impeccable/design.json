@@ -33,6 +33,12 @@
         "displayName": "Charcoal Night",
         "canonical": "#191919",
         "tonalRamp": ["#0d0d0d", "#191919", "#222222", "#2a2a2a", "#333333", "#6e6e6c", "#9b9b99", "#e3e3e1"]
+      },
+      "sepia-bg": {
+        "role": "neutral",
+        "displayName": "Sepia Paper",
+        "canonical": "#f6efe2",
+        "tonalRamp": ["#231c13", "#3b3124", "#5c4f3d", "#685a47", "#a5967e", "#d8ccb6", "#ece2d0", "#f6efe2"]
       }
     },
     "typographyMeta": {
@@ -41,7 +47,8 @@
       "title": { "displayName": "Title", "purpose": "Popup header title and infobox captions." },
       "body": { "displayName": "Body", "purpose": "Desktop and mobile Wikipedia article prose." },
       "label": { "displayName": "Label", "purpose": "Navigation, TOC items, popup controls, and status badges." },
-      "mono": { "displayName": "Mono", "purpose": "Inline code, preformatted blocks, and version/TOC figures." }
+      "mono": { "displayName": "Mono", "purpose": "Inline code, preformatted blocks, and version/TOC figures." },
+      "serif": { "displayName": "Serif", "purpose": "Optional reading font strictly for article titles and prose." }
     },
     "shadows": [
       { "name": "wc-shadow-sm", "value": "0 1px 2px rgba(15, 15, 15, 0.04)", "purpose": "Search input, data tables, thumbnail cards, header pill (light)." },
