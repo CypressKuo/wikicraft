@@ -138,6 +138,34 @@ function sanitizeInlineStyles(root: ParentNode = document): void {
   });
 }
 
+/**
+ * Wrap top-level .wikitable elements in a horizontal scroll container so wide tables
+ * never clip columns or overflow mobile viewports while preserving native table layout.
+ */
+function wrapWideTables(root: ParentNode = document): void {
+  const tables: HTMLTableElement[] = [];
+  if (root instanceof HTMLTableElement && root.matches('table.wikitable')) {
+    tables.push(root);
+  }
+  root.querySelectorAll<HTMLTableElement>('table.wikitable').forEach((table) => {
+    tables.push(table);
+  });
+
+  tables.forEach((table) => {
+    if (
+      table.closest('.wc-table-scroll') ||
+      table.closest('.infobox, .infobox_v2, .infobox_v3, .navbox, table.sidebar, .vertical-navbox') ||
+      table.parentElement?.closest('table.wikitable')
+    ) {
+      return;
+    }
+    const wrapper = document.createElement('div');
+    wrapper.className = 'wc-table-scroll';
+    table.parentNode?.insertBefore(wrapper, table);
+    wrapper.appendChild(table);
+  });
+}
+
 export default defineContentScript({
   matches: ['*://*.wikipedia.org/*'],
   runAt: 'document_start',
@@ -305,6 +333,7 @@ export default defineContentScript({
       }
       injectHeaderToggle();
       sanitizeInlineStyles(document);
+      wrapWideTables(document);
 
       const contentEl = document.getElementById('mw-content-text');
       if (contentEl) {
@@ -313,6 +342,7 @@ export default defineContentScript({
             m.addedNodes.forEach((node) => {
               if (node instanceof HTMLElement) {
                 sanitizeInlineStyles(node);
+                wrapWideTables(node);
               }
             });
           }

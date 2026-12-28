@@ -569,6 +569,29 @@ html[data-wikicraft-enabled="true"] .mw-parser-output {
   color: var(--wc-text) !important;
   letter-spacing: 0 !important;
   line-break: strict;
+  overflow-wrap: break-word;
+}
+
+html[data-wikicraft-enabled="true"] .references a,
+html[data-wikicraft-enabled="true"] .mw-parser-output a.external {
+  overflow-wrap: anywhere;
+}
+
+html[data-wikicraft-enabled="true"] ::selection {
+  background-color: var(--wc-accent-soft);
+  color: var(--wc-text-strong);
+}
+
+/* Keep TOC / footnote jump targets clear of sticky header */
+html[data-wikicraft-enabled="true"] .mw-heading,
+html[data-wikicraft-enabled="true"] .mw-parser-output h2,
+html[data-wikicraft-enabled="true"] .mw-parser-output h3,
+html[data-wikicraft-enabled="true"] .mw-parser-output h4,
+html[data-wikicraft-enabled="true"] .mw-parser-output h5,
+html[data-wikicraft-enabled="true"] .mw-parser-output h6,
+html[data-wikicraft-enabled="true"] .mw-headline,
+html[data-wikicraft-enabled="true"] li[id^="cite_note-"] {
+  scroll-margin-top: 72px !important;
 }
 
 html[data-wikicraft-enabled="true"] .mw-parser-output p {
@@ -832,6 +855,27 @@ html[data-wikicraft-enabled="true"] [data-wc-text-sanitized="true"] {
   color: var(--wc-text) !important;
 }
 
+/* Horizontal Scroll Wrapper for Data Tables (.wikitable) */
+html[data-wikicraft-enabled="true"] .wc-table-scroll {
+  display: block !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+  margin: 1.4em 0 !important;
+  background-color: var(--wc-bg) !important;
+  border: 1px solid var(--wc-border) !important;
+  border-radius: var(--wc-radius-md) !important;
+  box-shadow: var(--wc-shadow-sm) !important;
+}
+
+html[data-wikicraft-enabled="true"] .wc-table-scroll > table.wikitable {
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
 /* Data Tables (.wikitable) */
 html[data-wikicraft-enabled="true"] table.wikitable {
   background-color: var(--wc-bg) !important;
@@ -844,7 +888,6 @@ html[data-wikicraft-enabled="true"] table.wikitable {
   font-size: 14px !important;
   line-height: 1.55 !important;
   box-shadow: var(--wc-shadow-sm) !important;
-  overflow: hidden !important;
 }
 
 html[data-wikicraft-enabled="true"] table.wikitable > tr > th,
@@ -858,6 +901,7 @@ html[data-wikicraft-enabled="true"] table.wikitable > * > tr > th {
   border-top: none !important;
   border-left: none !important;
   text-align: left !important;
+  white-space: nowrap;
 }
 
 html[data-wikicraft-enabled="true"] table.wikitable > tr > td,
@@ -894,7 +938,11 @@ html[data-wikicraft-enabled="true"] .navbox-subgroup {
   border-radius: var(--wc-radius-md) !important;
   font-size: 13px !important;
   margin-top: 16px !important;
-  overflow: hidden !important;
+}
+
+html[data-wikicraft-enabled="true"] .navbox {
+  overflow-x: auto !important;
+  max-width: 100% !important;
 }
 
 html[data-wikicraft-enabled="true"] .navbox-title,
@@ -1000,6 +1048,13 @@ html[data-wikicraft-enabled="true"] pre {
   line-height: 1.6 !important;
 }
 
+html[data-wikicraft-enabled="true"] pre code {
+  border: none !important;
+  padding: 0 !important;
+  background-color: transparent !important;
+  font-size: inherit !important;
+}
+
 /* Image Thumbnails & Figures — unified flex card (replaces MediaWiki table/table-caption split) */
 html[data-wikicraft-enabled="true"] figure[typeof~="mw:File/Thumb"],
 html[data-wikicraft-enabled="true"] figure[typeof~="mw:File/Frame"] {
@@ -1088,11 +1143,87 @@ html[data-wikicraft-enabled="true"] .thumbcaption {
   padding: 8px 4px 2px 4px !important;
 }
 
-/* Math Formulas & Black-ink SVGs in Dark Mode */
-html[data-wikicraft-enabled="true"][data-wikicraft-theme="dark"] .mwe-math-fallback-image-inline,
-html[data-wikicraft-enabled="true"][data-wikicraft-theme="dark"] .mwe-math-fallback-image-display,
-html[data-wikicraft-enabled="true"][data-wikicraft-theme="dark"] img.tex {
+/* Syntax-highlighted code blocks (.mw-highlight) */
+html[data-wikicraft-enabled="true"] .mw-highlight,
+html[data-wikicraft-enabled="true"] .mw-highlight pre {
+  background-color: var(--wc-code-bg) !important;
+  border-color: var(--wc-border) !important;
+  border-radius: var(--wc-radius-sm) !important;
+}
+
+html[data-wikicraft-enabled="true"][data-wikicraft-theme="dark"] .mw-highlight pre {
+  color: var(--wc-text-strong) !important;
+}
+
+html[data-wikicraft-enabled="true"] .mw-highlight .hll {
+  background-color: var(--wc-accent-soft) !important;
+}
+
+/* Gallery Thumbnail Cards (.gallerybox) */
+html[data-wikicraft-enabled="true"] ul.gallery .gallerybox div.thumb {
+  background-color: var(--wc-surface) !important;
+  border: 1px solid var(--wc-border) !important;
+  border-radius: var(--wc-radius-sm) !important;
+}
+
+html[data-wikicraft-enabled="true"] ul.gallery .gallerybox .gallerytext {
+  color: var(--wc-text-secondary) !important;
+}
+
+/* Wikipedia Diff Pages in Dark Mode */
+html[data-wikicraft-enabled="true"][data-wikicraft-theme="dark"] table.diff {
+  background-color: var(--wc-bg) !important;
+  color: var(--wc-text) !important;
+}
+
+html[data-wikicraft-enabled="true"][data-wikicraft-theme="dark"] .diff-context {
+  background-color: var(--wc-surface) !important;
+  border-color: var(--wc-border) !important;
+  color: var(--wc-text-secondary) !important;
+}
+
+html[data-wikicraft-enabled="true"][data-wikicraft-theme="dark"] .diff-addedline {
+  background-color: rgba(46, 160, 67, 0.14) !important;
+  border-color: rgba(63, 185, 80, 0.45) !important;
+  color: var(--wc-text-strong) !important;
+}
+
+html[data-wikicraft-enabled="true"][data-wikicraft-theme="dark"] .diff-deletedline {
+  background-color: rgba(248, 81, 73, 0.14) !important;
+  border-color: rgba(248, 81, 73, 0.45) !important;
+  color: var(--wc-text-strong) !important;
+}
+
+html[data-wikicraft-enabled="true"][data-wikicraft-theme="dark"] .diff-addedline .diffchange {
+  background-color: rgba(63, 185, 80, 0.34) !important;
+  color: #f2f2f0 !important;
+}
+
+html[data-wikicraft-enabled="true"][data-wikicraft-theme="dark"] .diff-deletedline .diffchange {
+  background-color: rgba(248, 81, 73, 0.34) !important;
+  color: #f2f2f0 !important;
+}
+
+/* Math Formulas & Black-ink SVGs in Dark Mode (avoid double-inversion if MediaWiki already handles .skin-invert) */
+html[data-wikicraft-enabled="true"] .mwe-math-element-block {
+  display: block !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  padding: 4px 0 !important;
+}
+
+html[data-wikicraft-enabled="true"][data-wikicraft-theme="dark"] .mwe-math-fallback-image-inline:not(.skin-invert):not(.skin-invert-image),
+html[data-wikicraft-enabled="true"][data-wikicraft-theme="dark"] .mwe-math-fallback-image-display:not(.skin-invert):not(.skin-invert-image),
+html[data-wikicraft-enabled="true"][data-wikicraft-theme="dark"] img.tex:not(.skin-invert):not(.skin-invert-image) {
   filter: invert(0.88) hue-rotate(180deg) !important;
+}
+
+html[data-wikicraft-enabled="true"][data-wikicraft-theme="dark"] .skin-invert .mwe-math-fallback-image-inline,
+html[data-wikicraft-enabled="true"][data-wikicraft-theme="dark"] .skin-invert .mwe-math-fallback-image-display,
+html[data-wikicraft-enabled="true"][data-wikicraft-theme="dark"] .skin-invert-image .mwe-math-fallback-image-inline,
+html[data-wikicraft-enabled="true"][data-wikicraft-theme="dark"] .skin-invert-image .mwe-math-fallback-image-display {
+  filter: none !important;
 }
 
 /* Category Links Box (#catlinks) */
@@ -1338,7 +1469,7 @@ html[data-wikicraft-enabled="true"] .skin-minerva .collapsible-heading {
   }
 }
 
-/* Responsive Infobox & Table Card Layout on Narrow Screens / iPhone */
+/* Responsive Infobox, Table & Panoramic Overflow Safety on Narrow Screens / iPhone */
 @media screen and (max-width: 720px) {
   html[data-wikicraft-enabled="true"] .infobox,
   html[data-wikicraft-enabled="true"] .infobox_v2,
@@ -1352,6 +1483,20 @@ html[data-wikicraft-enabled="true"] .skin-minerva .collapsible-heading {
     box-sizing: border-box !important;
   }
 
+  html[data-wikicraft-enabled="true"] .noresize,
+  html[data-wikicraft-enabled="true"] .wide-image,
+  html[data-wikicraft-enabled="true"] .navbox {
+    display: block !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  html[data-wikicraft-enabled="true"] .mw-parser-output .mw-file-element:not(.mwe-math-fallback-image-inline) {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
   /* Keep text-wrapping around floating thumbnails on mobile, capping image width so prose stays readable */
   html[data-wikicraft-enabled="true"] figure[typeof~="mw:File/Thumb"],
   html[data-wikicraft-enabled="true"] figure[typeof~="mw:File/Frame"] {
@@ -1362,6 +1507,18 @@ html[data-wikicraft-enabled="true"] .skin-minerva .collapsible-heading {
   html[data-wikicraft-enabled="true"] figure[typeof~="mw:File/Frame"] img {
     max-width: 100% !important;
     height: auto !important;
+  }
+}
+
+/* Respect Reduced Motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html[data-wikicraft-enabled="true"] *,
+  .wc-header-toggle-btn {
+    transition-duration: 0.01ms !important;
+  }
+
+  .wc-header-toggle-btn:active {
+    transform: none !important;
   }
 }
 
