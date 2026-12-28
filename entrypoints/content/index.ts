@@ -31,21 +31,36 @@ function getModeLabel(mode: ThemeMode): string {
   }
   const isZh = document.documentElement.lang?.toLowerCase().startsWith('zh');
   if (isZh) {
-    return mode === 'light' ? '淺色' : mode === 'dark' ? '深色' : '系統';
+    return mode === 'light' ? '淺色' : mode === 'dark' ? '深色' : '跟隨系統';
   }
   return mode === 'light' ? 'Light' : mode === 'dark' ? 'Dark' : 'System';
 }
 
-function getTooltipText(): string {
+function getToggleAriaLabel(enabled: boolean, mode: ThemeMode): string {
+  const currentLabel = getModeLabel(mode);
+  const nextLabel = getModeLabel(getNextThemeMode(mode));
   try {
     if (typeof chrome !== 'undefined' && chrome.i18n?.getMessage) {
-      const msg = chrome.i18n.getMessage('inPageToggleTooltip');
-      if (msg) return msg;
+      if (!enabled) {
+        const msg = chrome.i18n.getMessage('inPageTogglePaused', [currentLabel]);
+        if (msg) return msg;
+      } else {
+        const msg = chrome.i18n.getMessage('inPageToggleNext', [currentLabel, nextLabel]);
+        if (msg) return msg;
+      }
     }
   } catch {
     // Fallback below
   }
-  return 'WikiCraft Appearance (Light / Dark / System)';
+  const isZh = document.documentElement.lang?.toLowerCase().startsWith('zh');
+  if (isZh) {
+    return enabled
+      ? `目前：${currentLabel}，點擊切換為${nextLabel}`
+      : `WikiCraft 已暫停，點擊重新啟用（${currentLabel}）`;
+  }
+  return enabled
+    ? `Current: ${currentLabel}, click to switch to ${nextLabel}`
+    : `WikiCraft paused, click to re-enable (${currentLabel})`;
 }
 
 /**
@@ -78,9 +93,17 @@ function shouldPreserveInlineColor(el: HTMLElement): boolean {
 function sanitizeInlineStyles(root: ParentNode = document): void {
   const containerSelector =
     '.infobox, .infobox_v2, .infobox_v3, .infobox-subbox, table.wikitable, .navbox, table.sidebar, .vertical-navbox, .ambox, .tmbox, .ombox, .cmbox, .fmbox, .hatnote';
-  const candidates = root.querySelectorAll<HTMLElement>(
-    `${containerSelector}, .infobox [style], .infobox_v2 [style], .infobox_v3 [style], .infobox-subbox [style], table.wikitable [style], .navbox [style], table.sidebar [style], .vertical-navbox [style], .ambox [style], .hatnote [style]`
-  );
+  const styleSelector =
+    '.infobox [style], .infobox_v2 [style], .infobox_v3 [style], .infobox-subbox [style], table.wikitable [style], .navbox [style], table.sidebar [style], .vertical-navbox [style], .ambox [style], .hatnote [style]';
+  const candidates: HTMLElement[] = [];
+  if (root instanceof HTMLElement) {
+    if (root.matches(`${containerSelector}, ${styleSelector}`)) {
+      candidates.push(root);
+    }
+  }
+  root.querySelectorAll<HTMLElement>(`${containerSelector}, ${styleSelector}`).forEach((el) => {
+    candidates.push(el);
+  });
 
   candidates.forEach((el) => {
     if (el.dataset.wcChecked === 'true') return;
@@ -180,9 +203,10 @@ export default defineContentScript({
       if (!toggleBtn) return;
       const mode = currentSettings.themeMode;
       const label = getModeLabel(mode);
+      const actionLabel = getToggleAriaLabel(currentSettings.enabled, mode);
       toggleBtn.innerHTML = `${ICONS[mode]}<span>${label}</span>`;
-      toggleBtn.title = getTooltipText();
-      toggleBtn.setAttribute('aria-label', `${getTooltipText()}: ${label}`);
+      toggleBtn.title = actionLabel;
+      toggleBtn.setAttribute('aria-label', actionLabel);
     }
 
     function injectHeaderToggle(): void {
@@ -250,8 +274,11 @@ export default defineContentScript({
     }
 
     // 4. Listen to changes triggered from the extension Popup or other Wikipedia tabs
-    if (typeof chrome !== 'undefined' && chrome.storage?.onChanged) {
-      chrome.storage.onChanged.addListener((changes) => {
+    const storageApi =
+      (globalThis as { browser?: { storage?: typeof chrome.storage } }).browser?.storage ??
+      (typeof chrome !== 'undefined' ? chrome.storage : undefined);
+    if (storageApi?.onChanged) {
+      storageApi.onChanged.addListener((changes) => {
         if (changes[STORAGE_KEY]?.newValue) {
           const next = changes[STORAGE_KEY].newValue as WikiCraftSettings;
           applyToDOM(next);

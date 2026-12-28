@@ -954,7 +954,7 @@ html[data-wikicraft-enabled="true"] .fmbox {
   border-radius: var(--wc-radius-md) !important;
   padding: 10px 14px !important;
   margin: 12px 0 !important;
-  font-size: 13.5px !important;
+  font-size: 14px !important;
   box-shadow: none !important;
 }
 
@@ -1032,6 +1032,13 @@ html[data-wikicraft-enabled="true"] .mw-content-ltr figure[typeof~="mw:File/Fram
   margin: 0.5em 0 1.3em 1.6em !important;
 }
 
+html[data-wikicraft-enabled="true"] .mw-content-rtl figure[typeof~="mw:File/Thumb"]:not(.mw-halign-right):not(.mw-halign-center):not(.mw-halign-none),
+html[data-wikicraft-enabled="true"] .mw-content-rtl figure[typeof~="mw:File/Frame"]:not(.mw-halign-right):not(.mw-halign-center):not(.mw-halign-none) {
+  float: left !important;
+  clear: left !important;
+  margin: 0.5em 1.6em 1.3em 0 !important;
+}
+
 html[data-wikicraft-enabled="true"] figure[typeof~="mw:File/Thumb"] > figcaption,
 html[data-wikicraft-enabled="true"] figure[typeof~="mw:File/Frame"] > figcaption {
   display: block !important;
@@ -1095,7 +1102,7 @@ html[data-wikicraft-enabled="true"] #catlinks {
   border-radius: var(--wc-radius-md) !important;
   padding: 12px 16px !important;
   margin-top: 28px !important;
-  font-size: 13.5px !important;
+  font-size: 13px !important;
 }
 
 html[data-wikicraft-enabled="true"] #mw-normal-catlinks ul li {
@@ -1110,7 +1117,7 @@ html[data-wikicraft-enabled="true"] #mw-normal-catlinks ul li a {
   color: var(--wc-text-secondary) !important;
   padding: 2px 9px !important;
   border-radius: 999px !important;
-  font-size: 12.5px !important;
+  font-size: 12px !important;
   text-decoration: none !important;
 }
 
@@ -1157,6 +1164,7 @@ html[data-wikicraft-enabled="true"] #footer {
 }
 
 .wc-header-toggle-btn {
+  position: relative;
   appearance: none;
   display: inline-flex;
   align-items: center;
@@ -1168,7 +1176,7 @@ html[data-wikicraft-enabled="true"] #footer {
   background-color: var(--wc-surface, #f7f7f5);
   color: var(--wc-text-secondary, #555);
   font-family: var(--wc-font-sans, -apple-system, BlinkMacSystemFont, sans-serif);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 500;
   line-height: 1;
   cursor: pointer;
@@ -1181,6 +1189,11 @@ html[data-wikicraft-enabled="true"] #footer {
   background-color: var(--wc-surface-elevated, #ebebea);
   color: var(--wc-text-strong, #191919);
   border-color: var(--wc-border-strong, #d4d4d0);
+}
+
+.wc-header-toggle-btn:focus-visible {
+  outline: 2px solid var(--wc-accent, #2383e2);
+  outline-offset: 2px;
 }
 
 .wc-header-toggle-btn:active {
@@ -1197,10 +1210,24 @@ html[data-wikicraft-enabled="true"] #footer {
 }
 
 html:not([data-wikicraft-enabled="true"]) .wc-header-toggle-btn {
-  opacity: 0.55;
+  opacity: 0.72;
   background-color: #f3f4f6;
   color: #4b5563;
   border-color: #d1d5db;
+}
+
+html.skin-theme-clientpref-night:not([data-wikicraft-enabled="true"]) .wc-header-toggle-btn {
+  background-color: #27272a;
+  color: #d4d4d8;
+  border-color: #3f3f46;
+}
+
+@media (prefers-color-scheme: dark) {
+  html.skin-theme-clientpref-os:not([data-wikicraft-enabled="true"]) .wc-header-toggle-btn {
+    background-color: #27272a;
+    color: #d4d4d8;
+    border-color: #3f3f46;
+  }
 }
 
 /* ==========================================================================
@@ -1265,6 +1292,7 @@ html[data-wikicraft-enabled="true"] .skin-minerva #section_0 {
   font-weight: 700 !important;
   color: var(--wc-text-strong) !important;
   letter-spacing: -0.02em !important;
+  text-wrap: balance;
   border-bottom: none !important;
 }
 
@@ -1275,7 +1303,9 @@ html[data-wikicraft-enabled="true"] .skin-minerva .page-actions-menu {
 
 html[data-wikicraft-enabled="true"] .skin-minerva .content {
   font-size: 16px !important;
-  line-height: 1.75 !important;
+  line-height: 1.7 !important;
+  letter-spacing: 0 !important;
+  line-break: strict;
   color: var(--wc-text) !important;
 }
 
@@ -1294,10 +1324,17 @@ html[data-wikicraft-enabled="true"] .skin-minerva .collapsible-heading {
 
 @media screen and (max-width: 640px) {
   .wc-header-toggle-mobile .wc-header-toggle-btn {
-    padding: 0 8px;
-    height: 30px;
+    padding: 0 10px;
+    height: 32px;
     gap: 4px;
     font-size: 12px;
+  }
+
+  /* Expand invisible touch target to >=44px tall on mobile without crowding the Minerva bar */
+  .wc-header-toggle-mobile .wc-header-toggle-btn::after {
+    content: '';
+    position: absolute;
+    inset: -6px -4px;
   }
 }
 
