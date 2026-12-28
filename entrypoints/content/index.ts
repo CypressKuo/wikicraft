@@ -217,10 +217,18 @@ export default defineContentScript({
         const resolved = resolveThemeMode(settings.themeMode);
         root.setAttribute('data-wikicraft-enabled', 'true');
         root.setAttribute('data-wikicraft-theme', resolved);
+        root.setAttribute('data-wikicraft-font', settings.fontFamily);
+        root.setAttribute('data-wikicraft-size', settings.fontSize);
+        root.setAttribute('data-wikicraft-width', settings.contentWidth);
+        root.setAttribute('data-wikicraft-paper', settings.paperTone);
         syncWikiNativeThemeClasses(root, resolved);
       } else {
         root.removeAttribute('data-wikicraft-enabled');
         root.removeAttribute('data-wikicraft-theme');
+        root.removeAttribute('data-wikicraft-font');
+        root.removeAttribute('data-wikicraft-size');
+        root.removeAttribute('data-wikicraft-width');
+        root.removeAttribute('data-wikicraft-paper');
         restoreWikiNativeThemeClasses(root);
       }
 
@@ -264,6 +272,7 @@ export default defineContentScript({
         ? getNextThemeMode(currentSettings.themeMode)
         : currentSettings.themeMode;
       const nextSettings: WikiCraftSettings = {
+        ...currentSettings,
         enabled: true,
         themeMode: nextMode,
       };
@@ -271,7 +280,7 @@ export default defineContentScript({
       if (withToast) {
         showModeToast(nextMode);
       }
-      await saveSettings(nextSettings);
+      await saveSettings({ enabled: true, themeMode: nextMode });
     }
 
     function injectHeaderToggle(): void {
