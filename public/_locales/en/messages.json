@@ -39,6 +39,14 @@
     "message": "Active",
     "description": "Badge text when enabled"
   },
+  "statusEnabled": {
+    "message": "Enabled",
+    "description": "Badge text when enabled globally and active tab URL is unavailable"
+  },
+  "statusReady": {
+    "message": "Ready",
+    "description": "Badge text when enabled globally but active tab is not Wikipedia"
+  },
   "statusPaused": {
     "message": "Paused",
     "description": "Badge text when disabled"
@@ -47,8 +55,24 @@
     "message": "Open Wikipedia ↗",
     "description": "Quick link in popup footer"
   },
+  "reportIssue": {
+    "message": "Report issue",
+    "description": "Issue/support link in popup footer"
+  },
   "inPageToggleTooltip": {
-    "message": "WikiCraft Appearance (Light / Dark / System)",
+    "message": "WikiCraft appearance (click to cycle Light / Dark / System)",
     "description": "Tooltip for the in-page header toggle button"
+  },
+  "inPageToggleNext": {
+    "message": "Current: $1, click to switch to $2",
+    "description": "Accessible label describing current and next theme mode"
+  },
+  "inPageTogglePaused": {
+    "message": "WikiCraft paused, click to re-enable ($1)",
+    "description": "Accessible label when theme is paused"
+  },
+  "enableThemeAria": {
+    "message": "Enable WikiCraft theme",
+    "description": "Accessible label for enable switch"
   }
 }

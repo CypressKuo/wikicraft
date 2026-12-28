@@ -39,6 +39,14 @@
     "message": "運作中",
     "description": "Badge text when enabled"
   },
+  "statusEnabled": {
+    "message": "已啟用",
+    "description": "Badge text when enabled globally and active tab URL is unavailable"
+  },
+  "statusReady": {
+    "message": "已就緒",
+    "description": "Badge text when enabled globally but active tab is not Wikipedia"
+  },
   "statusPaused": {
     "message": "已暫停",
     "description": "Badge text when disabled"
@@ -47,8 +55,24 @@
     "message": "前往維基百科 ↗",
     "description": "Quick link in popup footer"
   },
+  "reportIssue": {
+    "message": "回報問題",
+    "description": "Issue/support link in popup footer"
+  },
   "inPageToggleTooltip": {
-    "message": "WikiCraft 外觀切換（淺色 / 深色 / 跟隨系統）",
+    "message": "WikiCraft 外觀切換（點擊切換淺色 / 深色 / 跟隨系統）",
     "description": "Tooltip for the in-page header toggle button"
+  },
+  "inPageToggleNext": {
+    "message": "目前：$1，點擊切換為$2",
+    "description": "Accessible label describing current and next theme mode"
+  },
+  "inPageTogglePaused": {
+    "message": "WikiCraft 已暫停，點擊重新啟用（$1）",
+    "description": "Accessible label when theme is paused"
+  },
+  "enableThemeAria": {
+    "message": "啟用 WikiCraft 主題",
+    "description": "Accessible label for enable switch"
   }
 }

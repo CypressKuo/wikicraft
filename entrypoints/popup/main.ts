@@ -36,7 +36,8 @@ function resolveRootLang(): string {
 }
 
 function applyLocalization(): void {
-  document.documentElement.lang = resolveRootLang();
+  const rootLang = resolveRootLang();
+  document.documentElement.lang = rootLang;
 
   const map: Array<[string, string, string]> = [
     ['i18n-subtitle', 'popupSubtitle', 'Card-styled layout and dark mode for Wikipedia'],
@@ -47,6 +48,7 @@ function applyLocalization(): void {
     ['i18n-mode-dark', 'modeDark', 'Dark'],
     ['i18n-mode-system', 'modeSystem', 'System'],
     ['i18n-open-wiki', 'openWikipedia', 'Open Wikipedia ↗'],
+    ['i18n-report-issue', 'reportIssue', 'Report issue'],
   ];
 
   for (const [id, key, fallback] of map) {
@@ -54,6 +56,42 @@ function applyLocalization(): void {
     if (el) {
       el.textContent = t(key, fallback);
     }
+  }
+
+  const enableToggle = document.getElementById('enable-toggle');
+  const ariaLabel = t('enableThemeAria', 'Enable WikiCraft theme');
+  enableToggle?.setAttribute('aria-label', ariaLabel);
+
+  const openWikiLink = document.getElementById('i18n-open-wiki') as HTMLAnchorElement | null;
+  if (openWikiLink) {
+    openWikiLink.href = rootLang.startsWith('zh')
+      ? 'https://zh.wikipedia.org'
+      : 'https://en.wikipedia.org';
+  }
+}
+
+async function isActiveTabWikipedia(): Promise<boolean | null> {
+  try {
+    const browserTabs = (globalThis as { browser?: { tabs?: typeof chrome.tabs } }).browser?.tabs;
+    let url: string | undefined;
+    if (browserTabs?.query) {
+      const tabs = await browserTabs.query({ active: true, currentWindow: true });
+      url = tabs?.[0]?.url;
+    } else if (typeof chrome !== 'undefined' && chrome.tabs?.query) {
+      url = await new Promise<string | undefined>((resolve) => {
+        chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
+          void chrome?.runtime?.lastError;
+          resolve(tabs?.[0]?.url);
+        });
+      });
+    } else {
+      return null;
+    }
+    if (!url) return null;
+    const hostname = new URL(url).hostname;
+    return hostname === 'wikipedia.org' || hostname.endsWith('.wikipedia.org');
+  } catch {
+    return null;
   }
 }
 
@@ -83,6 +121,7 @@ async function initPopup(): Promise<void> {
     enabled: true,
     themeMode: 'system',
   };
+  let onWikipediaTab: boolean | null = null;
 
   function render(settings: WikiCraftSettings): void {
     currentSettings = settings;
@@ -91,20 +130,39 @@ async function initPopup(): Promise<void> {
     document.documentElement.setAttribute('data-popup-theme', resolvedTheme);
 
     enableToggle.checked = settings.enabled;
-    statusBadge.textContent = settings.enabled
-      ? t('statusActive', 'Active')
-      : t('statusPaused', 'Paused');
-    statusBadge.classList.toggle('is-paused', !settings.enabled);
+    if (!settings.enabled) {
+      statusBadge.textContent = t('statusPaused', 'Paused');
+      statusBadge.classList.add('is-paused');
+      statusBadge.classList.remove('is-ready');
+    } else if (onWikipediaTab === true) {
+      statusBadge.textContent = t('statusActive', 'Active');
+      statusBadge.classList.remove('is-paused', 'is-ready');
+    } else if (onWikipediaTab === false) {
+      statusBadge.textContent = t('statusReady', 'Ready');
+      statusBadge.classList.remove('is-paused');
+      statusBadge.classList.add('is-ready');
+    } else {
+      statusBadge.textContent = t('statusEnabled', 'Enabled');
+      statusBadge.classList.remove('is-paused');
+      statusBadge.classList.add('is-ready');
+    }
+
     themeSection.classList.toggle('is-disabled', !settings.enabled);
 
     segmentButtons.forEach((btn) => {
       const isSelected = btn.dataset.mode === settings.themeMode;
       btn.classList.toggle('is-active', isSelected);
       btn.setAttribute('aria-checked', String(isSelected));
+      btn.disabled = !settings.enabled;
+      btn.tabIndex = settings.enabled && isSelected ? 0 : -1;
     });
   }
 
   render(currentSettings);
+  isActiveTabWikipedia().then((isWiki) => {
+    onWikipediaTab = isWiki;
+    render(currentSettings);
+  });
 
   async function notifyActiveTab(settings: WikiCraftSettings): Promise<void> {
     try {
@@ -136,6 +194,18 @@ async function initPopup(): Promise<void> {
     }
   }
 
+  async function selectMode(mode: ThemeMode, focusBtn?: HTMLButtonElement): Promise<void> {
+    const optimistic: WikiCraftSettings = {
+      enabled: true,
+      themeMode: mode,
+    };
+    render(optimistic);
+    focusBtn?.focus();
+    notifyActiveTab(optimistic);
+    const updated = await saveSettings({ enabled: true, themeMode: mode });
+    render(updated);
+  }
+
   enableToggle.addEventListener('change', async () => {
     const optimistic: WikiCraftSettings = {
       ...currentSettings,
@@ -147,18 +217,31 @@ async function initPopup(): Promise<void> {
     render(updated);
   });
 
-  segmentButtons.forEach((btn) => {
+  segmentButtons.forEach((btn, idx) => {
     btn.addEventListener('click', async () => {
       const mode = btn.dataset.mode as ThemeMode | undefined;
       if (!mode) return;
-      const optimistic: WikiCraftSettings = {
-        enabled: true,
-        themeMode: mode,
-      };
-      render(optimistic);
-      notifyActiveTab(optimistic);
-      const updated = await saveSettings({ enabled: true, themeMode: mode });
-      render(updated);
+      await selectMode(mode);
+    });
+
+    btn.addEventListener('keydown', async (event) => {
+      let nextIdx = -1;
+      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+        nextIdx = (idx + 1) % segmentButtons.length;
+      } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+        nextIdx = (idx - 1 + segmentButtons.length) % segmentButtons.length;
+      } else if (event.key === 'Home') {
+        nextIdx = 0;
+      } else if (event.key === 'End') {
+        nextIdx = segmentButtons.length - 1;
+      }
+      if (nextIdx === -1) return;
+      event.preventDefault();
+      const targetBtn = segmentButtons[nextIdx];
+      const nextMode = targetBtn?.dataset.mode as ThemeMode | undefined;
+      if (nextMode) {
+        await selectMode(nextMode, targetBtn);
+      }
     });
   });
 
@@ -175,8 +258,11 @@ async function initPopup(): Promise<void> {
     });
   }
 
-  if (typeof chrome !== 'undefined' && chrome.storage?.onChanged) {
-    chrome.storage.onChanged.addListener((changes) => {
+  const storageApi =
+    (globalThis as { browser?: { storage?: typeof chrome.storage } }).browser?.storage ??
+    (typeof chrome !== 'undefined' ? chrome.storage : undefined);
+  if (storageApi?.onChanged) {
+    storageApi.onChanged.addListener((changes) => {
       if (changes[STORAGE_KEY]?.newValue) {
         render(changes[STORAGE_KEY].newValue as WikiCraftSettings);
       }

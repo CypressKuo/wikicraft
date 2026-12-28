@@ -16,7 +16,7 @@
             <p class="brand-subtitle" id="i18n-subtitle">Card-styled layout and dark mode for Wikipedia</p>
           </div>
         </div>
-        <span class="status-badge" id="status-badge">Active</span>
+        <span class="status-badge" id="status-badge" role="status" aria-live="polite">Active</span>
       </header>
 
       <section class="control-row">
@@ -24,8 +24,8 @@
           <span class="control-label" id="i18n-enable-label">Enable Theme</span>
           <span class="control-hint" id="i18n-enable-hint">Apply WikiCraft styling on Wikipedia</span>
         </div>
-        <label class="switch" aria-label="Enable WikiCraft Theme">
-          <input type="checkbox" id="enable-toggle" checked />
+        <label class="switch">
+          <input type="checkbox" id="enable-toggle" aria-label="Enable WikiCraft theme" checked />
           <span class="switch-slider"></span>
         </label>
       </section>
@@ -57,16 +57,28 @@
       </section>
 
       <footer class="popup-footer">
-        <a
-          href="https://www.wikipedia.org"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="footer-link"
-          id="i18n-open-wiki"
-        >
-          Open Wikipedia ↗
-        </a>
-        <span class="version-tag" id="version-tag">v1.1.0</span>
+        <div class="footer-links">
+          <a
+            href="https://www.wikipedia.org"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-link"
+            id="i18n-open-wiki"
+          >
+            Open Wikipedia ↗
+          </a>
+          <span class="footer-sep" aria-hidden="true">·</span>
+          <a
+            href="https://github.com/CypressKuo/wikicraft/issues"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-link"
+            id="i18n-report-issue"
+          >
+            Report issue
+          </a>
+        </div>
+        <span class="version-tag" id="version-tag">v1.1.1</span>
       </footer>
     </main>
     <script type="module" src="./main.ts"></script>
