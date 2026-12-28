@@ -11,6 +11,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.2.0] - 2026-12-28
+
+### Added
+- **Collapsible Reading Preferences**: Added a default-collapsed `Reading Preferences` section in the popup offering local, zero-FOUC controls for **Font** (Sans / Serif), **Size** (Small `15px` / Default `16px` / Large `18px`), **Width** (Standard / Wide), and **Paper Tone** (Default / Sepia, Light Mode only with WCAG AA contrast), plus a customized dot indicator and conditional `Reset` button.
+- **Keyboard Shortcut & Quiet Toast**: Added `Alt+Shift+T` (`Option+Shift+T` on macOS) to cycle Light / Dark / System modes with a subtle auto-fading bottom toast, automatically disabled inside form controls and `contenteditable` editors.
+- **Horizontal Scroll Wrapper (`.wc-table-scroll`)**: Wrapped top-level `.wikitable` elements in rounded horizontal scroll containers so wide tables never clip columns or overflow mobile viewports.
+- **Product & Design Documentation**: Added `PRODUCT.md`, `DESIGN.md`, and `.impeccable/design.json`.
+
+### Changed
+- **Reading Surface Polish**: Enabled smooth TOC scrolling (respecting `prefers-reduced-motion`), `tabular-nums` for data tables and infobox values, themed scrollbars, `caret-color`, `::selection` tint, `scroll-margin-top: 72px` for sticky header clearance, and Dark Mode styling for `table.diff`, `.mw-highlight`, and `.gallerybox`.
+- **Popup Accessibility & Contrast**: Added `:focus-visible` outlines, arrow-key roving `tabindex` across all `radiogroup`s, `disabled` gating when paused, `Active` / `Enabled` / `Ready` / `Paused` status states, language-aware Wikipedia link, subtle `Report issue` link, darkened light-mode tokens to pass WCAG AA, and raised coarse-pointer touch targets (`38–40px`).
+- **SwiftUI Welcome View (macOS & iOS)**: Updated iOS setup steps and Settings button copy to match actual iOS paths with troubleshooting guidance, adopted Dynamic Type semantic text styles, restored full keyboard focus, kept macOS `NSApp.applicationIconImage` unclipped, and allowed wrapping on iOS buttons at accessibility sizes.
+
+### Fixed
+- **Extreme Article Edge Cases**: Prevented double inversion of Dark Mode math images marked `.skin-invert`/`.skin-invert-image`, enabled scrolling on wide math blocks and panoramic elements, removed double borders on `pre code`, fixed `MutationObserver` root-node sanitization, serialized `saveSettings()` writes against rapid-click races, added `.mw-content-rtl` thumbnail floats, and kept structured tables/infoboxes/citations in sans-serif during Serif mode.
+- **Mobile Minerva Parity**: Synced `1.7` line-height, `0` letter-spacing, `line-break: strict`, and `text-wrap: balance` to Minerva Neue, and fixed paused toggle pill contrast in native Dark Mode.
+
+---
+
 ## [1.1.1] - 2026-12-16
 
 ### Changed
