@@ -2,7 +2,7 @@
 
 Last updated: November 13, 2026
 
-WikiCraft ("we", "our", or "the extension") is a lightweight browser extension that provides a clean, modern reading theme for Wikipedia (`*.wikipedia.org`).
+WikiCraft ("we", "our", or "the extension") is a lightweight browser extension for Chrome and Safari (macOS, iOS, iPadOS) that provides a calm reading theme for desktop and mobile Wikipedia (`*.wikipedia.org`, `*.m.wikipedia.org`).
 
 We take your privacy seriously. This Privacy Policy describes how WikiCraft handles user information.
 

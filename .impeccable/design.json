@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-28T07:59:00Z",
+  "title": "Design System: WikiCraft",
+  "extensions": {
+    "colorMeta": {
+      "encyclopedia-blue": {
+        "role": "primary",
+        "displayName": "Encyclopedia Blue",
+        "canonical": "#2383e2",
+        "tonalRamp": ["#0b2642", "#113d69", "#175796", "#1d70c4", "#2383e2", "#58a6ff", "#a5ceff", "#e8f3ff"]
+      },
+      "paper-white": {
+        "role": "neutral",
+        "displayName": "Paper White",
+        "canonical": "#ffffff",
+        "tonalRamp": ["#191919", "#2f3437", "#52565c", "#6e7175", "#9b9a97", "#dcdcd9", "#f7f7f5", "#ffffff"]
+      },
+      "warm-paper": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "canonical": "#f7f7f5",
+        "tonalRamp": ["#1f1f1e", "#383835", "#5c5b57", "#84837d", "#b5b4ae", "#dcdcd9", "#f1f1ef", "#f7f7f5"]
+      },
+      "graphite-ink": {
+        "role": "neutral",
+        "displayName": "Graphite Ink",
+        "canonical": "#2f3437",
+        "tonalRamp": ["#121415", "#191919", "#2f3437", "#4a4f54", "#6b6f76", "#9b9b99", "#dcdcd9", "#f2f2f0"]
+      },
+      "charcoal-night": {
+        "role": "neutral",
+        "displayName": "Charcoal Night",
+        "canonical": "#191919",
+        "tonalRamp": ["#0d0d0d", "#191919", "#222222", "#2a2a2a", "#333333", "#6e6e6c", "#9b9b99", "#e3e3e1"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Article main title (#firstHeading, #section_0)." },
+      "headline": { "displayName": "Headline", "purpose": "Major section headings (h2) with bottom hairline." },
+      "title": { "displayName": "Title", "purpose": "Popup header title and infobox captions." },
+      "body": { "displayName": "Body", "purpose": "Desktop and mobile Wikipedia article prose." },
+      "label": { "displayName": "Label", "purpose": "Navigation, TOC items, popup controls, and status badges." },
+      "mono": { "displayName": "Mono", "purpose": "Inline code, preformatted blocks, and version/TOC figures." }
+    },
+    "shadows": [
+      { "name": "wc-shadow-sm", "value": "0 1px 2px rgba(15, 15, 15, 0.04)", "purpose": "Search input, data tables, thumbnail cards, header pill (light)." },
+      { "name": "wc-shadow-card", "value": "0 1px 3px rgba(15, 15, 15, 0.04), 0 4px 12px rgba(15, 15, 15, 0.03)", "purpose": "Infobox cards and sidebars (light)." },
+      { "name": "wc-shadow-float", "value": "0 6px 24px rgba(15, 15, 15, 0.1), 0 0 0 1px rgba(15, 15, 15, 0.06)", "purpose": "Dropdowns, search autocomplete, and reference previews (light)." },
+      { "name": "wc-shadow-sm-dark", "value": "0 1px 2px rgba(0, 0, 0, 0.3)", "purpose": "Subtle elevation (dark)." },
+      { "name": "wc-shadow-card-dark", "value": "0 2px 8px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.06)", "purpose": "Infobox cards and sidebars (dark)." },
+      { "name": "wc-shadow-float-dark", "value": "0 8px 28px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1)", "purpose": "Floating menus and reference previews (dark)." }
+    ],
+    "motion": [
+      { "name": "ease-surface", "value": "0.15s ease", "purpose": "Color, background, and border hover transitions." },
+      { "name": "ease-switch", "value": "0.18s cubic-bezier(0.2, 0.8, 0.2, 1)", "purpose": "Popup toggle thumb translation." },
+      { "name": "ease-swiftui", "value": "0.12s ease-out", "purpose": "macOS/iOS welcome button and link hover feedback." }
+    ],
+    "breakpoints": [
+      { "name": "mobile-compact", "value": "640px" },
+      { "name": "mobile-stack", "value": "720px" },
+      { "name": "minerva-max", "value": "780px" },
+      { "name": "desktop-content", "value": "920px" },
+      { "name": "desktop-grid", "value": "1120px" },
+      { "name": "desktop-max", "value": "1360px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Header Toggle Pill",
+      "kind": "button",
+      "refersTo": "header-toggle-pill",
+      "description": "In-page single-click cycle control injected into Wikipedia Vector 2022 and Minerva Neue headers.",
+      "html": "<button type=\"button\" class=\"ds-header-pill\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M8 20h8M12 16v4\"/></svg><span>System</span></button>",
+      "css": ".ds-header-pill { appearance: none; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 11px; border-radius: 999px; border: 1px solid #e9e9e7; background: #f7f7f5; color: #6b6f76; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', sans-serif; font-size: 12px; font-weight: 500; cursor: pointer; transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease; box-shadow: 0 1px 2px rgba(15,15,15,0.04); } .ds-header-pill svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 1.8; fill: none; } .ds-header-pill:hover { background: #f1f1ef; color: #191919; border-color: #dcdcd9; } .ds-header-pill:focus-visible { outline: 2px solid #2383e2; outline-offset: 2px; } .ds-header-pill:active { transform: scale(0.97); }"
+    },
+    {
+      "name": "Popup Enable Switch",
+      "kind": "input",
+      "refersTo": "popup-control-row",
+      "description": "Global enable/pause toggle switch with >=44px vertical touch target and high-contrast off track.",
+      "html": "<label class=\"ds-switch\"><input type=\"checkbox\" aria-label=\"Enable WikiCraft theme\" checked /><span class=\"ds-switch-slider\"></span></label>",
+      "css": ".ds-switch { position: relative; display: inline-block; width: 40px; height: 24px; cursor: pointer; } .ds-switch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; } .ds-switch-slider { position: absolute; inset: 0; background: #d0d0cc; border-radius: 999px; transition: background-color 0.18s ease; } .ds-switch-slider::before { content: ''; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px; background: #fff; border-radius: 50%; box-shadow: 0 1px 2px rgba(0,0,0,0.2); transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1); } .ds-switch input:checked + .ds-switch-slider { background: #1d70c4; } .ds-switch input:checked + .ds-switch-slider::before { transform: translateX(16px); } .ds-switch input:focus-visible + .ds-switch-slider { outline: 2px solid #1d70c4; outline-offset: 2px; }"
+    },
+    {
+      "name": "Popup Segmented Control",
+      "kind": "nav",
+      "refersTo": "popup-segment-active",
+      "description": "Three-mode radiogroup (Light / Dark / System) with exact nested radius math (10px - 4px = 6px).",
+      "html": "<div class=\"ds-seg\" role=\"radiogroup\"><button type=\"button\" class=\"ds-seg-btn\" role=\"radio\" aria-checked=\"false\"><svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"4.5\"/><path d=\"M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6\"/></svg><span>Light</span></button><button type=\"button\" class=\"ds-seg-btn\" role=\"radio\" aria-checked=\"false\"><svg viewBox=\"0 0 24 24\"><path d=\"M20.4 14.8A8.5 8.5 0 0 1 9.2 3.6a8.5 8.5 0 1 0 11.2 11.2Z\"/></svg><span>Dark</span></button><button type=\"button\" class=\"ds-seg-btn is-active\" role=\"radio\" aria-checked=\"true\"><svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M8 20h8M12 16v4\"/></svg><span>System</span></button></div>",
+      "css": ".ds-seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; background: #f7f7f5; border: 1px solid #e9e9e7; border-radius: 10px; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', sans-serif; } .ds-seg-btn { appearance: none; border: none; background: transparent; color: #6b6f76; font-size: 12px; font-weight: 500; min-height: 36px; padding: 8px 6px; border-radius: 6px; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease; } .ds-seg-btn svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 1.8; fill: none; } .ds-seg-btn:hover { color: #1f2328; } .ds-seg-btn:focus-visible { outline: 2px solid #1d70c4; outline-offset: -2px; } .ds-seg-btn.is-active { background: #fff; color: #1f2328; font-weight: 600; box-shadow: 0 1px 3px rgba(15,15,15,0.08), 0 0 0 1px rgba(15,15,15,0.04); }"
+    },
+    {
+      "name": "Status Badge",
+      "kind": "chip",
+      "refersTo": "popup-status-active",
+      "description": "Live popup status indicator distinguishing Active, Enabled/Ready, and Paused states.",
+      "html": "<span class=\"ds-badge\" role=\"status\">Active</span>",
+      "css": ".ds-badge { display: inline-block; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', sans-serif; font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 999px; background: rgba(46, 160, 67, 0.12); color: #146c2e; }"
+    },
+    {
+      "name": "Infobox Card",
+      "kind": "card",
+      "refersTo": "infobox-card",
+      "description": "Card-styled Wikipedia infobox with elevated section subheaders and hairline rows.",
+      "html": "<div class=\"ds-infobox\"><div class=\"ds-infobox-title\">Solar System</div><div class=\"ds-infobox-header\">Overview</div><div class=\"ds-infobox-row\"><span>Age</span><span>4.568 billion years</span></div></div>",
+      "css": ".ds-infobox { width: 260px; background: #f7f7f5; color: #2f3437; border: 1px solid #e9e9e7; border-radius: 12px; padding: 10px; box-shadow: 0 1px 3px rgba(15,15,15,0.04), 0 4px 12px rgba(15,15,15,0.03); font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', sans-serif; font-size: 13px; } .ds-infobox-title { color: #191919; font-size: 15px; font-weight: 600; text-align: center; padding: 6px 8px 10px; } .ds-infobox-header { background: #f1f1ef; color: #191919; font-size: 12px; font-weight: 600; text-align: center; border-radius: 6px; padding: 6px 10px; margin-bottom: 6px; } .ds-infobox-row { display: flex; justify-content: space-between; border-top: 1px solid #e9e9e7; padding: 6px 8px; } .ds-infobox-row span:first-child { color: #6b6f76; font-weight: 500; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Digital Encyclopedia Desk",
+    "overview": "WikiCraft treats Wikipedia like a well-lit editorial reference desk: calm, legible, and free of ornamental clutter. Its visual language pairs warm archival paper surfaces in Light Mode with soft charcoal reading surfaces in Dark Mode, allowing dense encyclopedia prose, structured infoboxes, and bilingual CJK/Latin typography to sit together without visual fatigue.\n\nRather than redesigning Wikipedia into an unfamiliar app, every decision favors quiet restraint and structural clarity. Surfaces separate through gentle tonal steps and crisp 1px hairlines rather than thick borders or floating shadows. Interactive controls remain compact and honest across Chrome, macOS Safari, iPhone, iPad, and the native SwiftUI onboarding wrapper.\n\nWikiCraft rejects flashy gradients, colored glows, decorative blobs, uppercase tracked micro-labels, and generic card-grid padding. On both desktop and mobile, the encyclopedia article remains the sole centerpiece.",
+    "keyCharacteristics": [
+      "Warm off-white paper surfaces (#f7f7f5 on #ffffff) and low-glare charcoal dark surfaces (#222222 on #191919)",
+      "Single functional accent family (Encyclopedia Blue) reserved for links, active toggles, and focus rings",
+      "Bilingual CJK/Latin typographic discipline: 16px prose, 1.7 line-height, zero body letter-spacing, line-break: strict, and balanced main headings",
+      "Tonal layering and 1px hairline dividers first; soft ambient shadows reserved strictly for floating menus and previews",
+      "Native OS respect on macOS and iOS SwiftUI welcome views (semantic Dynamic Type styles, SF Symbols, full keyboard focus, and >=44pt mobile touch targets)"
+    ],
+    "rules": [
+      {
+        "name": "The One Accent Rule",
+        "body": "Use Encyclopedia Blue exclusively for links, active controls, and focus indicators — never as decorative card fills or gradients.",
+        "section": "colors"
+      },
+      {
+        "name": "The Inline Color Preservation Rule",
+        "body": "Normalize jarring hardcoded Wikipedia inline background colors inside infoboxes, tables, and navboxes to tonal surfaces, while strictly preserving .notheme, empty color swatches, sports kits, metro badges, and climate chart bars.",
+        "section": "colors"
+      },
+      {
+        "name": "The CJK Breathing Rule",
+        "body": "Keep article body at 16px with 1.7 line-height, 0 letter-spacing, and line-break: strict on both desktop and mobile; never apply half-pixel sizes, synthetic italic emphasis, or 650 weights that break CJK system font matching.",
+        "section": "typography"
+      },
+      {
+        "name": "The Dynamic Lang Rule",
+        "body": "Always resolve the extension popup root <html lang=\"...\"> dynamically (zh-Hant / zh-Hans / en) from the browser UI language so Han glyph variants and line-breaking render accurately.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline First Rule",
+        "body": "Separate sections, cards, and rows with 1px hairline borders and tonal surface shifts first; reserve wide ambient shadows exclusively for floating menus and previews that hover over prose.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do apply cached theme CSS variables synchronously at document_start to prevent FOUC and preserve/restore Wikipedia's native skin-theme-clientpref-* classes when toggling.",
+      "Do match nested corner radii strictly (inner = outer - padding, e.g., 10px - 4px = 6px in the popup segmented control).",
+      "Do keep article prose at 16px / 1.7 line-height / 0 letter-spacing with line-break: strict across both Vector 2022 and Minerva Neue.",
+      "Do use native semantic Dynamic Type styles and preserve >=44pt touch targets on iOS/iPadOS controls (via layout height or invisible ::after hit-target expansion).",
+      "Do provide visible :focus-visible outlines (2px accent) on every interactive web control and verify both Light and Dark contrast meets WCAG AA (>=4.5:1 body/labels)."
+    ],
+    "donts": [
+      "Don't add gradients, colored glows, floating blobs, or decorative icons/emoji inside the popup, welcome screen, or Wikipedia chrome.",
+      "Don't use text-transform: uppercase with wide letter-spacing on CJK or small sidebar/menu labels.",
+      "Don't use .lineLimit(1) on iOS action buttons or .focusable(false) on SwiftUI interactive buttons and links.",
+      "Don't wrap macOS NSApp.applicationIconImage in an extra rounded hairline border that duplicates the squircle margin.",
+      "Don't strip inline colors from .notheme, empty color swatches, or chart bars inside Wikipedia articles.",
+      "Don't add unnecessary tabs host permissions just to label non-Wikipedia tabs; fall back honestly to Enabled / 已啟用."
+    ]
+  }
+}
