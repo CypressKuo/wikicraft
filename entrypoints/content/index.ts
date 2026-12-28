@@ -231,10 +231,47 @@ export default defineContentScript({
       if (!toggleBtn) return;
       const mode = currentSettings.themeMode;
       const label = getModeLabel(mode);
-      const actionLabel = getToggleAriaLabel(currentSettings.enabled, mode);
+      const actionLabel = `${getToggleAriaLabel(currentSettings.enabled, mode)} (Alt+Shift+T)`;
       toggleBtn.innerHTML = `${ICONS[mode]}<span>${label}</span>`;
       toggleBtn.title = actionLabel;
       toggleBtn.setAttribute('aria-label', actionLabel);
+      toggleBtn.setAttribute('aria-keyshortcuts', 'Alt+Shift+T');
+    }
+
+    let toastTimer: number | undefined;
+    function showModeToast(mode: ThemeMode): void {
+      let toast = document.getElementById('wikicraft-mode-toast');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'wikicraft-mode-toast';
+        toast.className = 'wc-mode-toast';
+        toast.setAttribute('role', 'status');
+        toast.setAttribute('aria-live', 'polite');
+        document.body?.appendChild(toast);
+      }
+      toast.innerHTML = `${ICONS[mode]}<span>${getModeLabel(mode)}</span>`;
+      toast.classList.add('is-visible');
+      if (toastTimer) {
+        window.clearTimeout(toastTimer);
+      }
+      toastTimer = window.setTimeout(() => {
+        toast?.classList.remove('is-visible');
+      }, 1200);
+    }
+
+    async function cycleThemeMode(withToast = false): Promise<void> {
+      const nextMode = currentSettings.enabled
+        ? getNextThemeMode(currentSettings.themeMode)
+        : currentSettings.themeMode;
+      const nextSettings: WikiCraftSettings = {
+        enabled: true,
+        themeMode: nextMode,
+      };
+      applyToDOM(nextSettings);
+      if (withToast) {
+        showModeToast(nextMode);
+      }
+      await saveSettings(nextSettings);
     }
 
     function injectHeaderToggle(): void {
@@ -256,16 +293,8 @@ export default defineContentScript({
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'wc-header-toggle-btn';
-      btn.addEventListener('click', async () => {
-        const nextMode = currentSettings.enabled
-          ? getNextThemeMode(currentSettings.themeMode)
-          : currentSettings.themeMode;
-        const nextSettings: WikiCraftSettings = {
-          enabled: true,
-          themeMode: nextMode,
-        };
-        applyToDOM(nextSettings);
-        await saveSettings(nextSettings);
+      btn.addEventListener('click', () => {
+        void cycleThemeMode(false);
       });
 
       wrapper.appendChild(btn);
@@ -322,6 +351,27 @@ export default defineContentScript({
         }
       });
     }
+
+    // 4.5. Keyboard shortcut: Alt+Shift+T (Option+Shift+T on macOS) to cycle theme mode
+    // Skip when typing inside form controls or VisualEditor contenteditable regions.
+    document.addEventListener('keydown', (event: KeyboardEvent) => {
+      if (!event.altKey || !event.shiftKey || event.ctrlKey || event.metaKey || event.repeat) {
+        return;
+      }
+      if (event.code !== 'KeyT') return;
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      event.preventDefault();
+      void cycleThemeMode(true);
+    });
 
     // 5. Run DOM enhancements when DOM is ready
     const onDomReady = () => {

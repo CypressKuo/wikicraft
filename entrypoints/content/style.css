@@ -582,6 +582,24 @@ html[data-wikicraft-enabled="true"] ::selection {
   color: var(--wc-text-strong);
 }
 
+html[data-wikicraft-enabled="true"] input,
+html[data-wikicraft-enabled="true"] textarea {
+  caret-color: var(--wc-accent);
+}
+
+html[data-wikicraft-enabled="true"] .mw-parser-output a:focus-visible,
+html[data-wikicraft-enabled="true"] .vector-toc .vector-toc-link:focus-visible {
+  outline: 2px solid var(--wc-accent) !important;
+  outline-offset: 2px !important;
+  border-radius: 3px !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-wikicraft-enabled="true"] {
+    scroll-behavior: smooth;
+  }
+}
+
 /* Keep TOC / footnote jump targets clear of sticky header */
 html[data-wikicraft-enabled="true"] .mw-heading,
 html[data-wikicraft-enabled="true"] .mw-parser-output h2,
@@ -832,6 +850,7 @@ html[data-wikicraft-enabled="true"] .infobox th[scope="row"] + td {
   background-color: transparent !important;
   color: var(--wc-text) !important;
   border-top: 1px solid var(--wc-border) !important;
+  font-variant-numeric: tabular-nums;
 }
 
 html[data-wikicraft-enabled="true"] .infobox img {
@@ -862,6 +881,8 @@ html[data-wikicraft-enabled="true"] .wc-table-scroll {
   max-width: 100% !important;
   overflow-x: auto !important;
   -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--wc-border-strong) transparent;
   margin: 1.4em 0 !important;
   background-color: var(--wc-bg) !important;
   border: 1px solid var(--wc-border) !important;
@@ -902,6 +923,7 @@ html[data-wikicraft-enabled="true"] table.wikitable > * > tr > th {
   border-left: none !important;
   text-align: left !important;
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 html[data-wikicraft-enabled="true"] table.wikitable > tr > td,
@@ -913,6 +935,7 @@ html[data-wikicraft-enabled="true"] table.wikitable > * > tr > td {
   border-right: 1px solid var(--wc-border) !important;
   border-top: none !important;
   border-left: none !important;
+  font-variant-numeric: tabular-nums;
 }
 
 html[data-wikicraft-enabled="true"] table.wikitable tr:last-child > td,
@@ -1045,6 +1068,8 @@ html[data-wikicraft-enabled="true"] pre {
   display: flow-root !important;
   padding: 14px 16px !important;
   overflow-x: auto !important;
+  scrollbar-width: thin;
+  scrollbar-color: var(--wc-border-strong) transparent;
   line-height: 1.6 !important;
 }
 
@@ -1210,6 +1235,8 @@ html[data-wikicraft-enabled="true"] .mwe-math-element-block {
   max-width: 100% !important;
   overflow-x: auto !important;
   overflow-y: hidden !important;
+  scrollbar-width: thin;
+  scrollbar-color: var(--wc-border-strong) transparent;
   padding: 4px 0 !important;
 }
 
@@ -1510,10 +1537,50 @@ html[data-wikicraft-enabled="true"] .skin-minerva .collapsible-heading {
   }
 }
 
+/* Quiet keyboard-shortcut mode switch toast */
+.wc-mode-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translate(-50%, 8px);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background-color: var(--wc-surface, #f7f7f5);
+  color: var(--wc-text-strong, #191919);
+  border: 1px solid var(--wc-border-strong, #dcdcd9);
+  box-shadow: var(--wc-shadow-float, 0 6px 24px rgba(15, 15, 15, 0.1));
+  font-family: var(--wc-font-sans, -apple-system, BlinkMacSystemFont, sans-serif);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transition: opacity 0.16s ease-out, transform 0.16s ease-out;
+}
+
+.wc-mode-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.wc-mode-toast svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  fill: none;
+}
+
 /* Respect Reduced Motion preference */
 @media (prefers-reduced-motion: reduce) {
   html[data-wikicraft-enabled="true"] *,
-  .wc-header-toggle-btn {
+  .wc-header-toggle-btn,
+  .wc-mode-toast {
     transition-duration: 0.01ms !important;
   }
 
