@@ -91,24 +91,30 @@ export async function loadSettings(): Promise<WikiCraftSettings> {
   return DEFAULT_SETTINGS;
 }
 
+let writeQueue: Promise<WikiCraftSettings> = Promise.resolve(DEFAULT_SETTINGS);
+
 /**
- * Save partial or full settings to extension storage
+ * Save partial or full settings to extension storage (serialized to prevent rapid-click races)
  */
 export async function saveSettings(partial: Partial<WikiCraftSettings>): Promise<WikiCraftSettings> {
-  const current = await loadSettings();
-  const next: WikiCraftSettings = {
-    ...current,
-    ...partial,
-  };
-  const areas = getStorageAreas();
-  for (const area of areas) {
-    try {
-      await area.set({ [STORAGE_KEY]: next });
-    } catch {
-      // Ignore if a particular storage area (e.g. sync without iCloud) is unavailable
+  const run = async (): Promise<WikiCraftSettings> => {
+    const current = await loadSettings();
+    const next: WikiCraftSettings = {
+      ...current,
+      ...partial,
+    };
+    const areas = getStorageAreas();
+    for (const area of areas) {
+      try {
+        await area.set({ [STORAGE_KEY]: next });
+      } catch {
+        // Ignore if a particular storage area (e.g. sync without iCloud) is unavailable
+      }
     }
-  }
-  return next;
+    return next;
+  };
+  writeQueue = writeQueue.then(run, run);
+  return writeQueue;
 }
 
 /**
