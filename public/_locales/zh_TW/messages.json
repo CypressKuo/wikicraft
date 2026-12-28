@@ -74,5 +74,73 @@
   "enableThemeAria": {
     "message": "啟用 WikiCraft 主題",
     "description": "Accessible label for enable switch"
+  },
+  "readingPrefsLabel": {
+    "message": "閱讀偏好",
+    "description": "Collapsible section toggle label for reading preferences"
+  },
+  "prefsCustomized": {
+    "message": "已自訂",
+    "description": "Subtle indicator when any reading preference differs from default"
+  },
+  "prefsReset": {
+    "message": "重設",
+    "description": "Reset reading preferences to defaults"
+  },
+  "fontLabel": {
+    "message": "字體",
+    "description": "Font family row label"
+  },
+  "fontSans": {
+    "message": "無襯線",
+    "description": "Sans-serif font option"
+  },
+  "fontSerif": {
+    "message": "襯線",
+    "description": "Serif font option"
+  },
+  "sizeLabel": {
+    "message": "字級",
+    "description": "Font size row label"
+  },
+  "sizeSm": {
+    "message": "小",
+    "description": "Small font size option"
+  },
+  "sizeMd": {
+    "message": "標準",
+    "description": "Default font size option"
+  },
+  "sizeLg": {
+    "message": "大",
+    "description": "Large font size option"
+  },
+  "widthLabel": {
+    "message": "欄寬",
+    "description": "Reading width row label"
+  },
+  "widthStandard": {
+    "message": "標準",
+    "description": "Standard reading width option"
+  },
+  "widthWide": {
+    "message": "寬版",
+    "description": "Wide reading width option"
+  },
+  "paperToneLabel": {
+    "message": "紙本色調",
+    "description": "Paper tone row label"
+  },
+  "paperDefault": {
+    "message": "標準",
+    "description": "Default white paper tone"
+  },
+  "paperSepia": {
+    "message": "暖紙",
+    "description": "Warm sepia paper tone"
+  },
+  "sepiaLightOnlyHint": {
+    "message": "僅於淺色模式下套用",
+    "description": "Hint explaining sepia applies only when resolved theme is light"
   }
 }

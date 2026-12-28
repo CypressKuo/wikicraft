@@ -74,5 +74,73 @@
   "enableThemeAria": {
     "message": "Enable WikiCraft theme",
     "description": "Accessible label for enable switch"
+  },
+  "readingPrefsLabel": {
+    "message": "Reading Preferences",
+    "description": "Collapsible section toggle label for reading preferences"
+  },
+  "prefsCustomized": {
+    "message": "Customized",
+    "description": "Subtle indicator when any reading preference differs from default"
+  },
+  "prefsReset": {
+    "message": "Reset",
+    "description": "Reset reading preferences to defaults"
+  },
+  "fontLabel": {
+    "message": "Font",
+    "description": "Font family row label"
+  },
+  "fontSans": {
+    "message": "Sans",
+    "description": "Sans-serif font option"
+  },
+  "fontSerif": {
+    "message": "Serif",
+    "description": "Serif font option"
+  },
+  "sizeLabel": {
+    "message": "Size",
+    "description": "Font size row label"
+  },
+  "sizeSm": {
+    "message": "Small",
+    "description": "Small font size option"
+  },
+  "sizeMd": {
+    "message": "Default",
+    "description": "Default font size option"
+  },
+  "sizeLg": {
+    "message": "Large",
+    "description": "Large font size option"
+  },
+  "widthLabel": {
+    "message": "Width",
+    "description": "Reading width row label"
+  },
+  "widthStandard": {
+    "message": "Standard",
+    "description": "Standard reading width option"
+  },
+  "widthWide": {
+    "message": "Wide",
+    "description": "Wide reading width option"
+  },
+  "paperToneLabel": {
+    "message": "Paper Tone",
+    "description": "Paper tone row label"
+  },
+  "paperDefault": {
+    "message": "Default",
+    "description": "Default white paper tone"
+  },
+  "paperSepia": {
+    "message": "Sepia",
+    "description": "Warm sepia paper tone"
+  },
+  "sepiaLightOnlyHint": {
+    "message": "Applies in light mode",
+    "description": "Hint explaining sepia applies only when resolved theme is light"
   }
 }

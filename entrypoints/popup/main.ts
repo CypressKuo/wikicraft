@@ -1,4 +1,6 @@
 import {
+  DEFAULT_READING_PREFS,
+  hasCustomReadingPrefs,
   loadSettings,
   resolveThemeMode,
   saveSettings,
@@ -49,6 +51,22 @@ function applyLocalization(): void {
     ['i18n-mode-system', 'modeSystem', 'System'],
     ['i18n-open-wiki', 'openWikipedia', 'Open Wikipedia ↗'],
     ['i18n-report-issue', 'reportIssue', 'Report issue'],
+    ['i18n-prefs-label', 'readingPrefsLabel', 'Reading Preferences'],
+    ['i18n-prefs-reset', 'prefsReset', 'Reset'],
+    ['i18n-font-label', 'fontLabel', 'Font'],
+    ['i18n-font-sans', 'fontSans', 'Sans'],
+    ['i18n-font-serif', 'fontSerif', 'Serif'],
+    ['i18n-size-label', 'sizeLabel', 'Size'],
+    ['i18n-size-sm', 'sizeSm', 'Small'],
+    ['i18n-size-md', 'sizeMd', 'Default'],
+    ['i18n-size-lg', 'sizeLg', 'Large'],
+    ['i18n-width-label', 'widthLabel', 'Width'],
+    ['i18n-width-standard', 'widthStandard', 'Standard'],
+    ['i18n-width-wide', 'widthWide', 'Wide'],
+    ['i18n-paper-label', 'paperToneLabel', 'Paper Tone'],
+    ['i18n-paper-default', 'paperDefault', 'Default'],
+    ['i18n-paper-sepia', 'paperSepia', 'Sepia'],
+    ['sepia-hint', 'sepiaLightOnlyHint', 'Applies in light mode'],
   ];
 
   for (const [id, key, fallback] of map) {
@@ -113,13 +131,23 @@ async function initPopup(): Promise<void> {
   const enableToggle = document.getElementById('enable-toggle') as HTMLInputElement;
   const statusBadge = document.getElementById('status-badge') as HTMLElement;
   const themeSection = document.getElementById('theme-section') as HTMLElement;
+  const prefsSection = document.getElementById('prefs-section') as HTMLElement;
+  const prefsToggle = document.getElementById('prefs-toggle') as HTMLButtonElement;
+  const prefsPanel = document.getElementById('prefs-panel') as HTMLElement;
+  const prefsCustomDot = document.getElementById('prefs-custom-dot') as HTMLElement;
+  const prefsResetBtn = document.getElementById('prefs-reset-btn') as HTMLButtonElement;
+  const sepiaHint = document.getElementById('sepia-hint') as HTMLElement;
   const segmentButtons = Array.from(
-    document.querySelectorAll<HTMLButtonElement>('.segment-btn')
+    document.querySelectorAll<HTMLButtonElement>('#theme-section .segment-btn')
+  );
+  const prefGroups = Array.from(
+    document.querySelectorAll<HTMLElement>('#prefs-panel .segmented-control[data-pref]')
   );
 
   let currentSettings: WikiCraftSettings = {
     enabled: true,
     themeMode: 'system',
+    ...DEFAULT_READING_PREFS,
   };
   let onWikipediaTab: boolean | null = null;
 
@@ -128,6 +156,7 @@ async function initPopup(): Promise<void> {
 
     const resolvedTheme = resolveThemeMode(settings.themeMode);
     document.documentElement.setAttribute('data-popup-theme', resolvedTheme);
+    document.documentElement.setAttribute('data-popup-paper', settings.paperTone);
 
     enableToggle.checked = settings.enabled;
     if (!settings.enabled) {
@@ -148,6 +177,8 @@ async function initPopup(): Promise<void> {
     }
 
     themeSection.classList.toggle('is-disabled', !settings.enabled);
+    prefsSection.classList.toggle('is-disabled', !settings.enabled);
+    prefsToggle.disabled = !settings.enabled;
 
     segmentButtons.forEach((btn) => {
       const isSelected = btn.dataset.mode === settings.themeMode;
@@ -156,6 +187,27 @@ async function initPopup(): Promise<void> {
       btn.disabled = !settings.enabled;
       btn.tabIndex = settings.enabled && isSelected ? 0 : -1;
     });
+
+    const isCustom = hasCustomReadingPrefs(settings);
+    prefsCustomDot.hidden = !isCustom;
+    prefsCustomDot.title = isCustom ? t('prefsCustomized', 'Customized') : '';
+    prefsResetBtn.hidden = !isCustom || !settings.enabled;
+    prefsResetBtn.disabled = !settings.enabled;
+
+    prefGroups.forEach((group) => {
+      const key = group.dataset.pref as keyof typeof DEFAULT_READING_PREFS | undefined;
+      if (!key) return;
+      const buttons = Array.from(group.querySelectorAll<HTMLButtonElement>('.segment-btn'));
+      buttons.forEach((btn) => {
+        const isSelected = btn.dataset.value === settings[key];
+        btn.classList.toggle('is-active', isSelected);
+        btn.setAttribute('aria-checked', String(isSelected));
+        btn.disabled = !settings.enabled;
+        btn.tabIndex = settings.enabled && isSelected ? 0 : -1;
+      });
+    });
+
+    sepiaHint.hidden = !(resolvedTheme === 'dark' && settings.paperTone === 'sepia');
   }
 
   render(currentSettings);
@@ -194,17 +246,64 @@ async function initPopup(): Promise<void> {
     }
   }
 
-  async function selectMode(mode: ThemeMode, focusBtn?: HTMLButtonElement): Promise<void> {
+  async function updateSettings(partial: Partial<WikiCraftSettings>, focusEl?: HTMLElement): Promise<void> {
     const optimistic: WikiCraftSettings = {
-      enabled: true,
-      themeMode: mode,
+      ...currentSettings,
+      ...partial,
     };
     render(optimistic);
-    focusBtn?.focus();
+    focusEl?.focus();
     notifyActiveTab(optimistic);
-    const updated = await saveSettings({ enabled: true, themeMode: mode });
+    const updated = await saveSettings(partial);
     render(updated);
   }
+
+  async function selectMode(mode: ThemeMode, focusBtn?: HTMLButtonElement): Promise<void> {
+    await updateSettings({ enabled: true, themeMode: mode }, focusBtn);
+  }
+
+  prefsToggle.addEventListener('click', () => {
+    const expanded = prefsToggle.getAttribute('aria-expanded') === 'true';
+    prefsToggle.setAttribute('aria-expanded', String(!expanded));
+    prefsPanel.hidden = expanded;
+  });
+
+  prefsResetBtn.addEventListener('click', async () => {
+    await updateSettings({ ...DEFAULT_READING_PREFS });
+  });
+
+  prefGroups.forEach((group) => {
+    const key = group.dataset.pref as keyof typeof DEFAULT_READING_PREFS | undefined;
+    if (!key) return;
+    const buttons = Array.from(group.querySelectorAll<HTMLButtonElement>('.segment-btn'));
+    buttons.forEach((btn, idx) => {
+      btn.addEventListener('click', async () => {
+        const value = btn.dataset.value;
+        if (!value) return;
+        await updateSettings({ [key]: value } as Partial<WikiCraftSettings>);
+      });
+
+      btn.addEventListener('keydown', async (event) => {
+        let nextIdx = -1;
+        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+          nextIdx = (idx + 1) % buttons.length;
+        } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+          nextIdx = (idx - 1 + buttons.length) % buttons.length;
+        } else if (event.key === 'Home') {
+          nextIdx = 0;
+        } else if (event.key === 'End') {
+          nextIdx = buttons.length - 1;
+        }
+        if (nextIdx === -1) return;
+        event.preventDefault();
+        const targetBtn = buttons[nextIdx];
+        const value = targetBtn?.dataset.value;
+        if (value) {
+          await updateSettings({ [key]: value } as Partial<WikiCraftSettings>, targetBtn);
+        }
+      });
+    });
+  });
 
   enableToggle.addEventListener('change', async () => {
     const optimistic: WikiCraftSettings = {

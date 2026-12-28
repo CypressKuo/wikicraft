@@ -56,6 +56,85 @@
         </div>
       </section>
 
+      <section class="prefs-section" id="prefs-section">
+        <div class="prefs-header">
+          <button
+            type="button"
+            class="prefs-toggle"
+            id="prefs-toggle"
+            aria-expanded="false"
+            aria-controls="prefs-panel"
+          >
+            <span class="prefs-toggle-left">
+              <span id="i18n-prefs-label">Reading Preferences</span>
+              <span class="prefs-custom-dot" id="prefs-custom-dot" hidden aria-hidden="true"></span>
+              <svg class="prefs-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 6l6 6-6 6" />
+              </svg>
+            </span>
+          </button>
+          <button type="button" class="prefs-reset-btn" id="prefs-reset-btn" hidden>
+            <span id="i18n-prefs-reset">Reset</span>
+          </button>
+        </div>
+
+        <div class="prefs-panel" id="prefs-panel" hidden>
+          <div class="pref-row">
+            <span class="pref-label" id="i18n-font-label">Font</span>
+            <div class="segmented-control segmented-compact" data-pref="fontFamily" role="radiogroup" aria-labelledby="i18n-font-label">
+              <button type="button" class="segment-btn" data-value="sans" role="radio" aria-checked="true">
+                <span id="i18n-font-sans">Sans</span>
+              </button>
+              <button type="button" class="segment-btn" data-value="serif" role="radio" aria-checked="false">
+                <span id="i18n-font-serif">Serif</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="pref-row">
+            <span class="pref-label" id="i18n-size-label">Size</span>
+            <div class="segmented-control segmented-compact" data-pref="fontSize" role="radiogroup" aria-labelledby="i18n-size-label">
+              <button type="button" class="segment-btn" data-value="sm" role="radio" aria-checked="false">
+                <span id="i18n-size-sm">Small</span>
+              </button>
+              <button type="button" class="segment-btn" data-value="md" role="radio" aria-checked="true">
+                <span id="i18n-size-md">Default</span>
+              </button>
+              <button type="button" class="segment-btn" data-value="lg" role="radio" aria-checked="false">
+                <span id="i18n-size-lg">Large</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="pref-row">
+            <span class="pref-label" id="i18n-width-label">Width</span>
+            <div class="segmented-control segmented-compact" data-pref="contentWidth" role="radiogroup" aria-labelledby="i18n-width-label">
+              <button type="button" class="segment-btn" data-value="standard" role="radio" aria-checked="true">
+                <span id="i18n-width-standard">Standard</span>
+              </button>
+              <button type="button" class="segment-btn" data-value="wide" role="radio" aria-checked="false">
+                <span id="i18n-width-wide">Wide</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="pref-row-group">
+            <div class="pref-row">
+              <span class="pref-label" id="i18n-paper-label">Paper Tone</span>
+              <div class="segmented-control segmented-compact" data-pref="paperTone" role="radiogroup" aria-labelledby="i18n-paper-label">
+                <button type="button" class="segment-btn" data-value="default" role="radio" aria-checked="true">
+                  <span id="i18n-paper-default">Default</span>
+                </button>
+                <button type="button" class="segment-btn" data-value="sepia" role="radio" aria-checked="false">
+                  <span id="i18n-paper-sepia">Sepia</span>
+                </button>
+              </div>
+            </div>
+            <p class="pref-hint" id="sepia-hint" hidden>Applies in light mode</p>
+          </div>
+        </div>
+      </section>
+
       <footer class="popup-footer">
         <div class="footer-links">
           <a
