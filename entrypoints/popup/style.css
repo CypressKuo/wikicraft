@@ -53,7 +53,7 @@ html[data-popup-theme="dark"] {
 }
 
 body {
-  min-width: 310px;
+  min-width: 328px;
   width: 100%;
   background-color: var(--p-bg);
   color: var(--p-text);
@@ -325,7 +325,8 @@ body {
   font-family: inherit;
   font-size: 12px;
   font-weight: 600;
-  padding: 4px 2px;
+  min-height: 32px;
+  padding: 6px 2px;
   border-radius: 6px;
   display: inline-flex;
   align-items: center;
@@ -377,7 +378,8 @@ body {
   font-family: inherit;
   font-size: 12px;
   font-weight: 500;
-  padding: 4px 6px;
+  min-height: 32px;
+  padding: 6px 8px;
   border-radius: 6px;
   cursor: pointer;
   transition: background-color 0.12s ease;
@@ -395,7 +397,7 @@ body {
 .prefs-panel {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
   padding: 12px;
   background-color: var(--p-surface);
   border: 1px solid var(--p-border);
@@ -431,7 +433,7 @@ body {
   grid-template-columns: none;
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
-  width: 156px;
+  width: 180px;
   flex-shrink: 0;
   gap: 2px;
   padding: 2px;
@@ -441,11 +443,26 @@ body {
 }
 
 .segmented-compact .segment-btn {
-  min-height: 28px;
+  min-height: 32px;
   padding: 4px 6px;
   border-radius: 6px;
   font-size: 12px;
   white-space: nowrap;
+}
+
+@media (pointer: coarse) {
+  .prefs-toggle,
+  .prefs-reset-btn {
+    min-height: 40px;
+  }
+
+  .prefs-panel {
+    gap: 12px;
+  }
+
+  .segmented-compact .segment-btn {
+    min-height: 38px;
+  }
 }
 
 .pref-hint {

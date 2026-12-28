@@ -1633,6 +1633,29 @@ html[data-wikicraft-enabled="true"][data-wikicraft-font="serif"] .skin-minerva .
   font-family: var(--wc-font-serif) !important;
 }
 
+/* Keep structured data, tables, citations, and chrome crisp in sans-serif during Serif mode */
+html[data-wikicraft-enabled="true"][data-wikicraft-font="serif"] .infobox,
+html[data-wikicraft-enabled="true"][data-wikicraft-font="serif"] .infobox_v2,
+html[data-wikicraft-enabled="true"][data-wikicraft-font="serif"] .infobox_v3,
+html[data-wikicraft-enabled="true"][data-wikicraft-font="serif"] table.wikitable,
+html[data-wikicraft-enabled="true"][data-wikicraft-font="serif"] .navbox,
+html[data-wikicraft-enabled="true"][data-wikicraft-font="serif"] table.sidebar,
+html[data-wikicraft-enabled="true"][data-wikicraft-font="serif"] .vertical-navbox,
+html[data-wikicraft-enabled="true"][data-wikicraft-font="serif"] .ambox,
+html[data-wikicraft-enabled="true"][data-wikicraft-font="serif"] .tmbox,
+html[data-wikicraft-enabled="true"][data-wikicraft-font="serif"] .ombox,
+html[data-wikicraft-enabled="true"][data-wikicraft-font="serif"] .cmbox,
+html[data-wikicraft-enabled="true"][data-wikicraft-font="serif"] .fmbox,
+html[data-wikicraft-enabled="true"][data-wikicraft-font="serif"] .hatnote,
+html[data-wikicraft-enabled="true"][data-wikicraft-font="serif"] .dablink,
+html[data-wikicraft-enabled="true"][data-wikicraft-font="serif"] .rellink,
+html[data-wikicraft-enabled="true"][data-wikicraft-font="serif"] sup.reference,
+html[data-wikicraft-enabled="true"][data-wikicraft-font="serif"] .mw-editsection,
+html[data-wikicraft-enabled="true"][data-wikicraft-font="serif"] #catlinks,
+html[data-wikicraft-enabled="true"][data-wikicraft-font="serif"] .gallerybox {
+  font-family: var(--wc-font-sans) !important;
+}
+
 /* Font Size steps (default md = 16px) */
 html[data-wikicraft-enabled="true"][data-wikicraft-size="sm"] #mw-content-text,
 html[data-wikicraft-enabled="true"][data-wikicraft-size="sm"] .mw-body-content,

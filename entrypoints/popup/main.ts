@@ -189,8 +189,11 @@ async function initPopup(): Promise<void> {
     });
 
     const isCustom = hasCustomReadingPrefs(settings);
+    const prefsLabel = t('readingPrefsLabel', 'Reading Preferences');
+    const customLabel = t('prefsCustomized', 'Customized');
     prefsCustomDot.hidden = !isCustom;
-    prefsCustomDot.title = isCustom ? t('prefsCustomized', 'Customized') : '';
+    prefsCustomDot.title = isCustom ? customLabel : '';
+    prefsToggle.setAttribute('aria-label', isCustom ? `${prefsLabel} (${customLabel})` : prefsLabel);
     prefsResetBtn.hidden = !isCustom || !settings.enabled;
     prefsResetBtn.disabled = !settings.enabled;
 
