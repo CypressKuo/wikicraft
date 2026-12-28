@@ -1,18 +1,46 @@
 export type ThemeMode = 'system' | 'light' | 'dark';
 export type ResolvedTheme = 'light' | 'dark';
+export type FontFamily = 'sans' | 'serif';
+export type FontSize = 'sm' | 'md' | 'lg';
+export type ContentWidth = 'standard' | 'wide';
+export type PaperTone = 'default' | 'sepia';
 
-export interface WikiCraftSettings {
+export interface ReadingPreferences {
+  fontFamily: FontFamily;
+  fontSize: FontSize;
+  contentWidth: ContentWidth;
+  paperTone: PaperTone;
+}
+
+export interface WikiCraftSettings extends ReadingPreferences {
   enabled: boolean;
   themeMode: ThemeMode;
 }
 
+export const DEFAULT_READING_PREFS: ReadingPreferences = {
+  fontFamily: 'sans',
+  fontSize: 'md',
+  contentWidth: 'standard',
+  paperTone: 'default',
+};
+
 export const DEFAULT_SETTINGS: WikiCraftSettings = {
   enabled: true,
   themeMode: 'system',
+  ...DEFAULT_READING_PREFS,
 };
 
 export const STORAGE_KEY = 'wikicraft_settings';
 export const LOCAL_CACHE_KEY = 'wikicraft_local_cache_v1';
+
+export function hasCustomReadingPrefs(settings: ReadingPreferences): boolean {
+  return (
+    settings.fontFamily !== DEFAULT_READING_PREFS.fontFamily ||
+    settings.fontSize !== DEFAULT_READING_PREFS.fontSize ||
+    settings.contentWidth !== DEFAULT_READING_PREFS.contentWidth ||
+    settings.paperTone !== DEFAULT_READING_PREFS.paperTone
+  );
+}
 
 function normalizeSettings(raw: Partial<WikiCraftSettings> | undefined): WikiCraftSettings {
   if (!raw) return DEFAULT_SETTINGS;
@@ -22,6 +50,22 @@ function normalizeSettings(raw: Partial<WikiCraftSettings> | undefined): WikiCra
       raw.themeMode === 'light' || raw.themeMode === 'dark' || raw.themeMode === 'system'
         ? raw.themeMode
         : DEFAULT_SETTINGS.themeMode,
+    fontFamily:
+      raw.fontFamily === 'sans' || raw.fontFamily === 'serif'
+        ? raw.fontFamily
+        : DEFAULT_READING_PREFS.fontFamily,
+    fontSize:
+      raw.fontSize === 'sm' || raw.fontSize === 'md' || raw.fontSize === 'lg'
+        ? raw.fontSize
+        : DEFAULT_READING_PREFS.fontSize,
+    contentWidth:
+      raw.contentWidth === 'standard' || raw.contentWidth === 'wide'
+        ? raw.contentWidth
+        : DEFAULT_READING_PREFS.contentWidth,
+    paperTone:
+      raw.paperTone === 'default' || raw.paperTone === 'sepia'
+        ? raw.paperTone
+        : DEFAULT_READING_PREFS.paperTone,
   };
 }
 
