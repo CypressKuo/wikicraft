@@ -62,3 +62,11 @@ npm run zip
 ## Privacy
 
 WikiCraft runs strictly locally on `*.wikipedia.org` and `*.m.wikipedia.org`. It does not collect, track, or transmit any user data or browsing history. See [PRIVACY_POLICY.md](./PRIVACY_POLICY.md) for details.
+
+---
+
+## Support
+
+WikiCraft is free and open source. If you find it useful, you can support ongoing development on Ko-fi:
+
+[![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20on%20Ko--fi-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white)](https://ko-fi.com/cypresskuo)

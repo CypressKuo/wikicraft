@@ -62,3 +62,11 @@ npm run zip
 ## 隱私權說明
 
 WikiCraft 僅在 `*.wikipedia.org` 與 `*.m.wikipedia.org` 的本機瀏覽器中執行，不收集、不追蹤，也不傳輸任何使用者資料或瀏覽紀錄。詳細說明請見 [PRIVACY_POLICY.md](./PRIVACY_POLICY.md)。
+
+---
+
+## 贊助支持
+
+WikiCraft 免費且開源。如果這個工具對你有幫助，歡迎透過 Ko-fi 請我喝杯咖啡，支持後續維護與更新：
+
+[![在 Ko-fi 上贊助](https://img.shields.io/badge/Ko--fi-%E8%B4%8A%E5%8A%A9%E6%94%AF%E6%8C%81-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white)](https://ko-fi.com/cypresskuo)
