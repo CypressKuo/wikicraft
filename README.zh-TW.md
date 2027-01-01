@@ -67,6 +67,7 @@ WikiCraft 僅在 `*.wikipedia.org` 與 `*.m.wikipedia.org` 的本機瀏覽器中
 
 ## 贊助支持
 
-WikiCraft 免費且開源。如果這個工具對你有幫助，歡迎透過 Ko-fi 請我喝杯咖啡，支持後續維護與更新：
+WikiCraft 免費且開源。如果這個工具對你有幫助，歡迎贊助支持後續維護與更新（海外可用 Ko-fi，台灣可用歐付寶）：
 
 [![在 Ko-fi 上贊助](https://img.shields.io/badge/Ko--fi-%E8%B4%8A%E5%8A%A9%E6%94%AF%E6%8C%81-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white)](https://ko-fi.com/cypresskuo)
+[![透過歐付寶贊助](https://img.shields.io/badge/%E6%AD%90%E4%BB%98%E5%AF%B6-%E5%8F%B0%E7%81%A3%E8%B4%8A%E5%8A%A9%20(TWD)-00A651?style=for-the-badge)](https://payment.opay.tw/Broadcaster/Donate/DD53BD0D7CAEF85B9FA1E7F52004C359)
